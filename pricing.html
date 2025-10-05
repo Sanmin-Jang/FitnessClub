@@ -1,134 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Pricing</title>
-    <link rel="stylesheet" href="services_pricing.css">
+  <meta charset="UTF-8">
+  <title>Pricing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="services_pricing.css">
 </head>
 <body>
 <div class="grid-container">
-<header>
-    <nav>
-        <div class="logo">
-            <img src="image.webp" alt="Website Logo">
+  <!-- ✅ Header (как в Services) -->
+  <header class="header">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="image.webp" alt="INVICTUS GO Fitness Club">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link active" href="pricing.html">Memberships</a></li>
+            <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
+            <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacts.html">Contacts</a></li>
+          </ul>
         </div>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="services.html">Services</a>
-        <a href="pricing.html" class="active">Memberships</a>
-        <a href="schedule.html">Schedule</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="reviews.html" >Reviews</a>
-        <a href="contacts.html">Contacts</a>
+      </div>
     </nav>
-</header>
-<aside class="sidebar">
+  </header>
+
+  <!-- ✅ Sidebar (как в Services) -->
+  <aside class="sidebar">
     <h2>Contact Info</h2>
     <p>📍 Astana, Turar Ryskulov Street, 5/4</p>
     <p>📞 +7 (777) 123-45-67</p>
     <p>✉ info@invictusgo.kz</p>
-</aside>
-    <main class="main-content">
-<div class="container">
-    <div>
-        <h1>Fitness Club</h1>
+  </aside>
+
+  <!-- ✅ Main -->
+  <main class="main-content container">
+    <div class="text-center mb-4">
+      <h1 class="text-danger">Fitness Club</h1>
+      <h2 class="text-light">Memberships & Pricing</h2>
     </div>
-    <div id="main-content">
-        <h2>Memberships</h2>
 
-
-        <div class="table-container">
-            <table>
-                <tr>
-                    <th>Membership Type</th>
-                    <th>Duration</th>
-                    <th>Price</th>
-                    <th>Action</th>
-                </tr>
-                <tr>
-                    <td>Gym</td>
-                    <td>1 month</td>
-                    <td сlass="price">12 000 KZT</td>
-
-                    <td><a href="contacts.html" class="btn">Buy Now</a></td>
-                </tr>
-                <tr>
-                    <td>Group classes</td>
-                    <td>1 month</td>
-                    <td сlass="price">18 000 KZT</td>
-                    <td><a href="contacts.html" class="btn">Buy Now</a></td>
-                </tr>
-                <tr>
-                    <td>Yoga</td>
-                    <td>1 month</td>
-                    <td сlass="price">15 000 KZT</td>
-                    <td><a href="contacts.html" class="btn">Buy Now</a></td>
-                </tr>
-                <tr>
-                    <td>Pool</td>
-                    <td>1 month</td>
-                    <td сlass="price">20 000 KZT</td>
-                    <td><a href="contacts.html" class="btn">Buy Now</a></td>
-                </tr>
-                <tr>
-                    <td>Unlimited-Gym, Yoga, Group classes, Pool</td>
-                    <td>1 month</td>
-                    <td class="price">25 000 KZT</td>
-                    <td><a href="contacts.html" class="btn">Buy Now</a></td>
-                </tr>
-                <tr>
-                    <td>Family-Pool, Group classes</td>
-                    <td>3 months</td>
-                    <td class="price">30 000 KZT</td>
-                    <td><a href="contacts.html" class="btn">Buy Now</a></td>
-                </tr>
-                <tr>
-                    <td>Single Visit-Gym, Group classes, Yoga, Pool</td>
-                    <td>1 day</td>
-                    <td class="price">5 000 KZT</td>
-                    <td><a href="contacts.html" class="btn">Buy Now</a></td>
-                </tr>
-            </table>
-        </div>
-        <div class="card-row_price">
-        <div class="card">
-            <h3>Discounts & Special Offers</h3>
-            <p>🎁 <strong>20% discount</strong> for students</p>
-            <p>🎁 <strong>15% discount</strong> on annual membership</p>
-            <p>🎁 <strong>Free week</strong> for new clients</p>
-        </div>
-
-        <div class="card">
-            <h3>Sign Up for a Trial Class</h3>
-            <form>
-                <div>
-                    <label>Name:</label>
-                    <input type="text" placeholder="Your name">
-                </div>
-                <div>
-                    <label>Phone:</label>
-                    <input type="tel" placeholder="+7 (999) 999-99-99">
-                </div>
-                <div>
-                    <label>Choose service:</label>
-                    <select>
-                        <option>Gym</option>
-                        <option>Yoga</option>
-                        <option>Pool</option>
-                        <option>Group Classes</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn">Send Request</button>
-            </form>
-        </div>
-        </div>
+    <!-- Таблица -->
+    <div class="table-responsive mb-5">
+      <table class="table table-white table-hover align-middle text-center border-danger">
+        <thead class="table-danger text-dark">
+        <tr>
+          <th>Membership Type</th>
+          <th>Duration</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td>Gym</td><td>1 month</td><td>12 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
+        <tr><td>Group Classes</td><td>1 month</td><td>18 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
+        <tr><td>Yoga</td><td>1 month</td><td>15 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
+        <tr><td>Pool</td><td>1 month</td><td>20 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
+        <tr><td>Unlimited – Gym, Yoga, Group, Pool</td><td>1 month</td><td>25 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
+        <tr><td>Family – Pool, Group</td><td>3 months</td><td>30 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
+        <tr><td>Single Visit – Gym, Yoga, Pool</td><td>1 day</td><td>5 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
+        </tbody>
+      </table>
     </div>
-</div>
-    </main>
-<footer>
+
+    <!-- ✅ Discounts & Form по центру -->
+    <div class="d-flex flex-column align-items-center gap-4">
+      <!-- Discounts -->
+      <div class="card bg-white border-danger p-4 text-center" style="max-width: 600px;">
+        <h3 class="text-danger mb-3">Discounts & Special Offers</h3>
+        <p>🎁 <strong>20% discount</strong> for students</p>
+        <p>🎁 <strong>15% discount</strong> on annual membership</p>
+        <p>🎁 <strong>Free week</strong> for new clients</p>
+      </div>
+      <div class="card bg-white border-danger p-4" style="max-width: 600px; width: 100%;">
+        <h3 class="text-danger text-center mb-3">Sign Up for a Trial Class</h3>
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Name:</label>
+            <input type="text" class="form-control" placeholder="Your name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone:</label>
+            <input type="tel" class="form-control" placeholder="+7 (999) 999-99-99">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Choose Service:</label>
+            <select class="form-select">
+              <option>Gym</option>
+              <option>Yoga</option>
+              <option>Pool</option>
+              <option>Group Classes</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-danger w-100">Send Request</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ✅ Footer (как в Services) -->
+  <footer class="footer text-center text-white bg-black py-3">
     <p>Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov</p>
-</footer>
+  </footer>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
