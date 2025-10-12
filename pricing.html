@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <title>Pricing</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="faq.css">
   <link rel="stylesheet" href="services_pricing.css">
 </head>
 <body>
 <div class="grid-container">
-  <!-- ✅ Header (как в Services) -->
+
   <header class="header">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
       <div class="container-fluid">
@@ -39,7 +39,6 @@
     </nav>
   </header>
 
-  <!-- ✅ Sidebar (как в Services) -->
   <aside class="sidebar">
     <h2>Contact Info</h2>
     <p>📍 Astana, Turar Ryskulov Street, 5/4</p>
@@ -47,14 +46,14 @@
     <p>✉ info@invictusgo.kz</p>
   </aside>
 
-  <!-- ✅ Main -->
   <main class="main-content container">
     <div class="text-center mb-4">
       <h1 class="text-danger">Fitness Club</h1>
       <h2 class="text-light">Memberships & Pricing</h2>
+      <h5 class="text-light">Date:</h5>
+      <p id="currentDateTime" class="text-danger fs-5 fw-bold"></p>
     </div>
 
-    <!-- Таблица -->
     <div class="table-responsive mb-5">
       <table class="table table-white table-hover align-middle text-center border-danger">
         <thead class="table-danger text-dark">
@@ -77,29 +76,42 @@
       </table>
     </div>
 
-    <!-- ✅ Discounts & Form по центру -->
     <div class="d-flex flex-column align-items-center gap-4">
-      <!-- Discounts -->
       <div class="card bg-white border-danger p-4 text-center" style="max-width: 600px;">
         <h3 class="text-danger mb-3">Discounts & Special Offers</h3>
         <p>🎁 <strong>20% discount</strong> for students</p>
         <p>🎁 <strong>15% discount</strong> on annual membership</p>
         <p>🎁 <strong>Free week</strong> for new clients</p>
       </div>
+
+
       <div class="card bg-white border-danger p-4" style="max-width: 600px; width: 100%;">
         <h3 class="text-danger text-center mb-3">Sign Up for a Trial Class</h3>
-        <form>
+        <form id="trialForm" novalidate>
           <div class="mb-3">
             <label class="form-label">Name:</label>
-            <input type="text" class="form-control" placeholder="Your name">
+            <input type="text" id="name" class="form-control" placeholder="Your name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email:</label>
+            <input type="email" id="email" class="form-control" placeholder="you@example.com">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password:</label>
+            <input type="password" id="password" class="form-control" placeholder="At least 6 characters">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm Password:</label>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm password">
           </div>
           <div class="mb-3">
             <label class="form-label">Phone:</label>
-            <input type="tel" class="form-control" placeholder="+7 (999) 999-99-99">
+            <input type="tel" id="phone" class="form-control" placeholder="+7 (999) 999-99-99">
           </div>
           <div class="mb-3">
             <label class="form-label">Choose Service:</label>
-            <select class="form-select">
+            <select id="service" class="form-select">
+              <option value="">Select a service</option>
               <option>Gym</option>
               <option>Yoga</option>
               <option>Pool</option>
@@ -110,14 +122,134 @@
         </form>
       </div>
     </div>
+    <div class="d-flex justify-content-center mt-5 mb-5">
+    <div class="card bg-white border-danger p-4 faq-container align-items-center">
+      <h3 class="text-danger text-center mb-3">Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <div class="faq-question">What does the Unlimited membership include?<span class="faq-toggle-icon"></span></div>
+        <div class="faq-answer">
+          The Unlimited membership includes access to the gym, yoga classes, group fitness classes, and the pool for one month.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I freeze my membership?<span class="faq-toggle-icon"></span></div>
+        <div class="faq-answer">
+          Yes, you can freeze your membership for up to 3 months with prior notice. Contact us at info@invictusgo.kz for details.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Are there any discounts for long-term memberships?<span class="faq-toggle-icon"></span></div>
+        <div class="faq-answer">
+          Yes, we offer a 15% discount on annual memberships. Students also receive a 20% discount on any membership type.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What is included in a trial class?<span class="faq-toggle-icon"></span></div>
+        <div class="faq-answer">
+          A trial class includes a one-day pass to try any service (gym, yoga, pool, or group classes) and a consultation with a trainer.
+        </div>
+      </div>
+    </div>
+    </div>
   </main>
 
-  <!-- ✅ Footer (как в Services) -->
   <footer class="footer text-center text-white bg-black py-3">
     <p>Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov</p>
   </footer>
 </div>
 
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("trialForm");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.querySelectorAll(".error").forEach(e => e.remove());
+      let isValid = true;
+
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirmPassword");
+      const phone = document.getElementById("phone");
+      const service = document.getElementById("service");
+
+
+      if (name.value.trim() === "") {
+        showError(name, "Please enter your name.");
+        isValid = false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email.value.trim() === "") {
+        showError(email, "Please enter your email.");
+        isValid = false;
+      } else if (!emailPattern.test(email.value.trim())) {
+        showError(email, "Please enter a valid email address.");
+        isValid = false;
+      }
+
+      if (password.value.length < 6) {
+        showError(password, "Password must be at least 6 characters long.");
+        isValid = false;
+      }
+
+      if (confirmPassword.value !== password.value) {
+        showError(confirmPassword, "Passwords do not match.");
+        isValid = false;
+      }
+
+      if (phone.value.trim() === "") {
+        showError(phone, "Please enter your phone number.");
+        isValid = false;
+      } else if (!/^\+?\d[\d\s\-\(\)]{8,}$/.test(phone.value.trim())) {
+        showError(phone, "Please enter a valid phone number.");
+        isValid = false;
+      }
+
+      if (service.value === "") {
+        showError(service, "Please select a service.");
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert("✅ Your request has been sent successfully!");
+        form.reset();
+      }
+    });
+
+    function showError(input, message) {
+      const error = document.createElement("div");
+      error.classList.add("error");
+      error.style.color = "red";
+      error.style.fontSize = "0.9em";
+      error.textContent = message;
+      input.insertAdjacentElement("afterend", error);
+    }
+  });
+  function updateDateTime() {
+    const now = new Date();
+
+    const options = {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    };
+
+    const formatted = now.toLocaleString("en-US", options);
+    document.getElementById("currentDateTime").textContent = formatted;
+  }
+
+  updateDateTime();
+  setInterval(updateDateTime, 1000);
+</script>
+<script src="script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="faq.js"></script>
 </body>
 </html>

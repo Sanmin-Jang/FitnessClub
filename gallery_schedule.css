@@ -1,13 +1,19 @@
 /* ================= GLOBAL ================= */
+:root {
+  --bg1: #000000;
+  --bg2: #111111;
+}
 body {
   margin: 0;
   font-family: "Segoe UI", Arial, sans-serif;
-  background: linear-gradient(180deg, #000 0%, #111 100%);
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
   color: #eee;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  transition: background 0.6s ease;
 }
+
 h1, h2, h3 {
   font-weight: bold;
   text-transform: uppercase;
@@ -43,6 +49,16 @@ h1, h2, h3 {
 .header .navbar {
   background-color: #000 !important;
   padding: 0.5rem 0;
+}
+.navbar-toggler {
+  border: 1px solid #e50914;
+  padding: 0.25rem 0.5rem;
+}
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.5);
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 .navbar-brand img {
   width: 120px;
@@ -202,6 +218,12 @@ h1, h2, h3 {
 }
 @media (max-width: 575.98px) {
   .navbar-brand img { width: 100px; }
+  .image-gallery {
+    grid-template-columns: 1fr; /* одна колонка на телефоне */
+  }
+  .gallery .photo-card {
+    width: 100%; /* карточки занимают всю ширину */
+  }
 }
 /* ===== GALLERY SECTION ===== */
 .gallery {

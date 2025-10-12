@@ -1,4 +1,18 @@
 /* ================= HEADER + NAVBAR ================= */
+:root {
+  --bg1: #000000;
+  --bg2: #111111;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background 0.6s ease;
+}
 .header {
   grid-column: 1 / -1;
   background: #000 !important;
@@ -16,11 +30,17 @@
 .header .container-fluid {
   max-width: 100% !important;
   padding-left: 15px;
-  padding-right: 15px;
+ padding-right: 0;
 }
+.header .container-fluid {
+  display: flex;
+  justify-content: space-between; /* логотип слева, ссылки справа */
+  align-items: center;
+}
+
 .navbar-brand {
   padding: 0;
-  margin-right: 2rem;
+  margin: 0;
 }
 .navbar-brand img {
   width: 120px;
@@ -38,15 +58,16 @@
   box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.5);
 }
 .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 .navbar-nav {
-  gap: 40px;
+  gap: 20px;
+  display: flex !important;
 }
 .navbar-nav .nav-link {
   color: #fff !important;
   font-weight: 500;
-  padding: 0.5rem 1rem !important;
+  padding: 0.5rem 0.75rem !important;
   border-radius: 4px;
   transition: all 0.3s ease;
   text-align: center;
@@ -120,15 +141,7 @@
 }
 
 /* ================= GENERAL ================= */
-body {
-  margin: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: linear-gradient(180deg, #000 0%, #111 100%);
-  color: #eee;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
+
 h1, h2, h3 {
   font-weight: bold;
   text-transform: uppercase;
@@ -215,7 +228,6 @@ h1, h2, h3 {
   border-radius: 8px;
 }
 .contact-form button {
-  width: 100%;
   background: red;
   color: #fff;
   font-weight: bold;
@@ -241,14 +253,14 @@ h1, h2, h3 {
       "footer";
     grid-template-columns: 1fr;
   }
+
+}
+
   .sidebar { margin-top: 20px; border-radius: 8px; }
   .review { width: 100%; }
   .navbar-collapse {
-    margin-top: 1rem;
-    padding: 1rem;
-    background: #111;
-    border-radius: 8px;
-    border: 1px solid #333;
+
+    background: #000000;
   }
   .navbar-nav {
     gap: 0.25rem;
@@ -257,7 +269,7 @@ h1, h2, h3 {
     padding: 0.75rem 1rem !important;
     margin: 0.125rem 0;
   }
-}
+
 @media (max-width: 575.98px) {
   .navbar-brand img { width: 100px; }
   .header .container-fluid {
@@ -270,4 +282,23 @@ h1, h2, h3 {
     padding-left: 40px;
     padding-right: 40px;
   }
+}
+.error {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+input.error-border, textarea.error-border {
+  border: 1px solid red !important;
+}
+button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  width: 100%;
+}
+button:hover {
+  background-color: #c82333;
 }
