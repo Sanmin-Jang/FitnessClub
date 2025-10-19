@@ -1,4 +1,7 @@
-
+.nav-link:focus {
+  outline: 2px solid pink;
+  outline-offset: 3px;
+}
 :root {
   --bg1: #000000;
   --bg2: #111111;

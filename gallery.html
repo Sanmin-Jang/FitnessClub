@@ -51,11 +51,30 @@
 
   <!-- ===== MAIN CONTENT ===== -->
   <main class="main-content">
-
+    <!-- 🎯 DYNAMIC IMAGE PREVIEW GALLERY -->
     <section class="gallery mb-5">
-      <h1 class="text-center text-danger mb-4">Gallery</h1>
+      <h1 class="text-center text-danger mb-4">Preview Gallery</h1>
       <h5 class="text-light text-center">Date:</h5>
       <p id="currentDateTime" class="text-danger fs-5 fw-bold text-center"></p>
+      <div class="text-center mb-4">
+        <img id="mainImage" src="gym 1.jpg" class="img-fluid rounded shadow" style="max-height: 400px;">
+      </div>
+
+      <div class="d-flex justify-content-center flex-wrap gap-3">
+        <img src="gym 1.jpg" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+        <img src="gym 2.jpg" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+        <img src="gym 3.png" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+        <img src="gym 4.jpg" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+        <img src="gal5.jpg" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+        <img src="gal4.jpg" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+        <img src="gal3.jpg" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+        <img src="gal2.jpg" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+        <img src="gal1.jpg" class="thumb-img rounded" style="width: 100px; cursor: pointer;">
+      </div>
+    </section>
+    <section class="gallery mb-5">
+      <h1 class="text-center text-danger mb-4">Gallery</h1>
+
       <div class="row g-4">
 
         <div class="col-lg-4 col-md-6 col-sm-12">
@@ -227,6 +246,16 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+  // ---------- 🎯 GALLERY IMAGE SWITCH ----------
+  const mainImage = document.getElementById("mainImage");
+  const thumbnails = document.querySelectorAll(".thumb-img");
+
+  thumbnails.forEach(img => {
+    img.style.cursor = "pointer";
+    img.addEventListener("click", () => {
+      mainImage.src = img.src;
+    });
+  });
   function updateDateTime() {
     const now = new Date();
 
@@ -246,6 +275,34 @@
 
   updateDateTime();
   setInterval(updateDateTime, 1000);
+  // --- Keyboard Navigation for Navbar ---
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+  document.addEventListener('keydown', (event) => {
+    const activeElement = document.activeElement;
+    const currentIndex = Array.from(navLinks).indexOf(activeElement);
+
+    if (currentIndex !== -1) {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        const nextIndex = (currentIndex + 1) % navLinks.length;
+        navLinks[nextIndex].focus();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const prevIndex = (currentIndex - 1 + navLinks.length) % navLinks.length;
+        navLinks[prevIndex].focus();
+      }
+    }
+  });
+
+  window.addEventListener('load', () => {
+    const activeLink = document.querySelector('.navbar-nav .nav-link.active');
+    if (activeLink) {
+      activeLink.focus();
+    } else {
+      navLinks[0].focus();
+    }
+  });
 </script>
 <script src="script.js"></script>
 <script src="faq.js"></script>

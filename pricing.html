@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Pricing</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="faq.css">
   <link rel="stylesheet" href="services_pricing.css">
@@ -11,6 +12,7 @@
 <body>
 <div class="grid-container">
 
+  <!-- HEADER -->
   <header class="header">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
       <div class="container-fluid">
@@ -39,6 +41,7 @@
     </nav>
   </header>
 
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <h2>Contact Info</h2>
     <p>📍 Astana, Turar Ryskulov Street, 5/4</p>
@@ -46,6 +49,7 @@
     <p>✉ info@invictusgo.kz</p>
   </aside>
 
+  <!-- MAIN CONTENT -->
   <main class="main-content container">
     <div class="text-center mb-4">
       <h1 class="text-danger">Fitness Club</h1>
@@ -54,6 +58,7 @@
       <p id="currentDateTime" class="text-danger fs-5 fw-bold"></p>
     </div>
 
+    <!-- Dynamic Pricing Table -->
     <div class="table-responsive mb-5">
       <table class="table table-white table-hover align-middle text-center border-danger">
         <thead class="table-danger text-dark">
@@ -64,18 +69,12 @@
           <th>Action</th>
         </tr>
         </thead>
-        <tbody>
-        <tr><td>Gym</td><td>1 month</td><td>12 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
-        <tr><td>Group Classes</td><td>1 month</td><td>18 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
-        <tr><td>Yoga</td><td>1 month</td><td>15 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
-        <tr><td>Pool</td><td>1 month</td><td>20 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
-        <tr><td>Unlimited – Gym, Yoga, Group, Pool</td><td>1 month</td><td>25 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
-        <tr><td>Family – Pool, Group</td><td>3 months</td><td>30 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
-        <tr><td>Single Visit – Gym, Yoga, Pool</td><td>1 day</td><td>5 000 KZT</td><td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td></tr>
+        <tbody id="membershipTableBody">
         </tbody>
       </table>
     </div>
 
+    <!-- Discounts -->
     <div class="d-flex flex-column align-items-center gap-4">
       <div class="card bg-white border-danger p-4 text-center" style="max-width: 600px;">
         <h3 class="text-danger mb-3">Discounts & Special Offers</h3>
@@ -84,7 +83,7 @@
         <p>🎁 <strong>Free week</strong> for new clients</p>
       </div>
 
-
+      <!-- TRIAL FORM -->
       <div class="card bg-white border-danger p-4" style="max-width: 600px; width: 100%;">
         <h3 class="text-danger text-center mb-3">Sign Up for a Trial Class</h3>
         <form id="trialForm" novalidate>
@@ -118,135 +117,215 @@
               <option>Group Classes</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-danger w-100">Send Request</button>
+            <button type="submit" class="btn btn-danger mb-3" id="soundBtn">Send Request</button>
+            <button type="button" class="btn btn-secondary " id="resetBtn">Reset Form</button>
+
         </form>
       </div>
     </div>
+
+    <!-- FAQ Section -->
     <div class="d-flex justify-content-center mt-5 mb-5">
-    <div class="card bg-white border-danger p-4 faq-container align-items-center">
-      <h3 class="text-danger text-center mb-3">Frequently Asked Questions</h3>
-      <div class="faq-item">
-        <div class="faq-question">What does the Unlimited membership include?<span class="faq-toggle-icon"></span></div>
-        <div class="faq-answer">
-          The Unlimited membership includes access to the gym, yoga classes, group fitness classes, and the pool for one month.
+      <div class="card bg-white border-danger p-4 faq-container align-items-center">
+        <h3 class="text-danger text-center mb-3">Frequently Asked Questions</h3>
+        <div class="faq-item">
+          <div class="faq-question">What does the Unlimited membership include?<span class="faq-toggle-icon"></span></div>
+          <div class="faq-answer">
+            The Unlimited membership includes access to the gym, yoga classes, group fitness classes, and the pool for one month.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I freeze my membership?<span class="faq-toggle-icon"></span></div>
+          <div class="faq-answer">
+            Yes, you can freeze your membership for up to 3 months with prior notice. Contact us at info@invictusgo.kz for details.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Are there any discounts for long-term memberships?<span class="faq-toggle-icon"></span></div>
+          <div class="faq-answer">
+            Yes, we offer a 15% discount on annual memberships. Students also receive a 20% discount on any membership type.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What is included in a trial class?<span class="faq-toggle-icon"></span></div>
+          <div class="faq-answer">
+            A trial class includes a one-day pass to try any service (gym, yoga, pool, or group classes) and a consultation with a trainer.
+          </div>
         </div>
       </div>
-      <div class="faq-item">
-        <div class="faq-question">Can I freeze my membership?<span class="faq-toggle-icon"></span></div>
-        <div class="faq-answer">
-          Yes, you can freeze your membership for up to 3 months with prior notice. Contact us at info@invictusgo.kz for details.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Are there any discounts for long-term memberships?<span class="faq-toggle-icon"></span></div>
-        <div class="faq-answer">
-          Yes, we offer a 15% discount on annual memberships. Students also receive a 20% discount on any membership type.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">What is included in a trial class?<span class="faq-toggle-icon"></span></div>
-        <div class="faq-answer">
-          A trial class includes a one-day pass to try any service (gym, yoga, pool, or group classes) and a consultation with a trainer.
-        </div>
-      </div>
-    </div>
     </div>
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer text-center text-white bg-black py-3">
     <p>Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov</p>
   </footer>
 </div>
 
-
+<!-- JavaScript -->
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("trialForm");
+  // Dynamic Membership Table using Arrays & Loops
+  const memberships = [
+  { type: "Gym", duration: "1 month", price: "12 000 KZT" },
+  { type: "Group Classes", duration: "1 month", price: "18 000 KZT" },
+  { type: "Yoga", duration: "1 month", price: "15 000 KZT" },
+  { type: "Pool", duration: "1 month", price: "20 000 KZT" },
+  { type: "Unlimited – Gym, Yoga, Group, Pool", duration: "1 month", price: "25 000 KZT" },
+  { type: "Family – Pool, Group", duration: "3 months", price: "30 000 KZT" },
+  { type: "Single Visit – Gym, Yoga, Pool", duration: "1 day", price: "5 000 KZT" }
+];
 
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      form.querySelectorAll(".error").forEach(e => e.remove());
-      let isValid = true;
+function displayMemberships() {
+  const tableBody = document.getElementById("membershipTableBody");
+  tableBody.innerHTML = "";
 
-      const name = document.getElementById("name");
-      const email = document.getElementById("email");
-      const password = document.getElementById("password");
-      const confirmPassword = document.getElementById("confirmPassword");
-      const phone = document.getElementById("phone");
-      const service = document.getElementById("service");
-
-
-      if (name.value.trim() === "") {
-        showError(name, "Please enter your name.");
-        isValid = false;
-      }
-
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (email.value.trim() === "") {
-        showError(email, "Please enter your email.");
-        isValid = false;
-      } else if (!emailPattern.test(email.value.trim())) {
-        showError(email, "Please enter a valid email address.");
-        isValid = false;
-      }
-
-      if (password.value.length < 6) {
-        showError(password, "Password must be at least 6 characters long.");
-        isValid = false;
-      }
-
-      if (confirmPassword.value !== password.value) {
-        showError(confirmPassword, "Passwords do not match.");
-        isValid = false;
-      }
-
-      if (phone.value.trim() === "") {
-        showError(phone, "Please enter your phone number.");
-        isValid = false;
-      } else if (!/^\+?\d[\d\s\-\(\)]{8,}$/.test(phone.value.trim())) {
-        showError(phone, "Please enter a valid phone number.");
-        isValid = false;
-      }
-
-      if (service.value === "") {
-        showError(service, "Please select a service.");
-        isValid = false;
-      }
-
-      if (isValid) {
-        alert("✅ Your request has been sent successfully!");
-        form.reset();
-      }
-    });
-
-    function showError(input, message) {
-      const error = document.createElement("div");
-      error.classList.add("error");
-      error.style.color = "red";
-      error.style.fontSize = "0.9em";
-      error.textContent = message;
-      input.insertAdjacentElement("afterend", error);
-    }
-  });
-  function updateDateTime() {
-    const now = new Date();
-
-    const options = {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    };
-
-    const formatted = now.toLocaleString("en-US", options);
-    document.getElementById("currentDateTime").textContent = formatted;
+  for (let i = 0; i < memberships.length; i++) {
+    const m = memberships[i];
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${m.type}</td>
+      <td>${m.duration}</td>
+      <td>${m.price}</td>
+      <td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td>
+    `;
+    tableBody.appendChild(row);
   }
+}
 
+document.addEventListener("DOMContentLoaded", () => {
+  displayMemberships();
+  setupForm();
   updateDateTime();
   setInterval(updateDateTime, 1000);
+});
+
+// --- Date & Time ---
+function updateDateTime() {
+  const now = new Date();
+  const options = {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  };
+  document.getElementById("currentDateTime").textContent = now.toLocaleString("en-US", options);
+}
+
+// --- Form Validation ---
+function setupForm() {
+  const form = document.getElementById("trialForm");
+  const soundBtn = document.getElementById("soundBtn");
+  const sound = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
+
+  soundBtn.addEventListener("click", () => sound.play());
+  // --- Reset Button Event ---
+  const resetBtn = document.getElementById("resetBtn");
+  resetBtn.addEventListener("click", () => {
+    document.querySelectorAll('#trialForm input, #trialForm select').forEach(input => input.value = '');
+    alert("🧹 Form has been cleared!");
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    form.querySelectorAll(".error").forEach(e => e.remove());
+    let isValid = true;
+
+    const name = document.getElementById("name");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const phone = document.getElementById("phone");
+    const service = document.getElementById("service");
+
+    // Name
+    if (name.value.trim() === "") {
+      showError(name, "Please enter your name.");
+      isValid = false;
+    }
+
+    // Email
+    const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+    if (email.value.trim() === "") {
+      showError(email, "Please enter your email.");
+      isValid = false;
+    } else if (!emailPattern.test(email.value.trim())) {
+      showError(email, "Please enter a valid email address.");
+      isValid = false;
+    }
+
+    // Password
+    if (password.value.length < 6) {
+      showError(password, "Password must be at least 6 characters long.");
+      isValid = false;
+    }
+
+    // Confirm Password
+    if (confirmPassword.value !== password.value) {
+      showError(confirmPassword, "Passwords do not match.");
+      isValid = false;
+    }
+
+    // Phone
+    if (phone.value.trim() === "") {
+      showError(phone, "Please enter your phone number.");
+      isValid = false;
+    } else if (!/^\\+?\\d[\\d\\s\\-\\(\\)]{8,}$/.test(phone.value.trim())) {
+      showError(phone, "Please enter a valid phone number.");
+      isValid = false;
+    }
+
+    // Service
+    if (service.value === "") {
+      showError(service, "Please select a service.");
+      isValid = false;
+    }
+
+    if (isValid) {
+      alert("✅ Your request has been sent successfully!");
+      form.reset();
+    }
+  });
+}
+
+function showError(input, message) {
+  const error = document.createElement("div");
+  error.classList.add("error");
+  error.style.color = "red";
+  error.style.fontSize = "0.9em";
+  error.textContent = message;
+  input.insertAdjacentElement("afterend", error);
+}
+  // --- Keyboard Navigation for Navbar ---
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+  document.addEventListener('keydown', (event) => {
+    const activeElement = document.activeElement;
+    const currentIndex = Array.from(navLinks).indexOf(activeElement);
+
+    if (currentIndex !== -1) {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        const nextIndex = (currentIndex + 1) % navLinks.length;
+        navLinks[nextIndex].focus();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const prevIndex = (currentIndex - 1 + navLinks.length) % navLinks.length;
+        navLinks[prevIndex].focus();
+      }
+    }
+  });
+
+  window.addEventListener('load', () => {
+    const activeLink = document.querySelector('.navbar-nav .nav-link.active');
+    if (activeLink) {
+      activeLink.focus();
+    } else {
+      navLinks[0].focus();
+    }
+  });
 </script>
 <script src="script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

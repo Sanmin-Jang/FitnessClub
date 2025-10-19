@@ -1,4 +1,14 @@
 /* ================= GLOBAL ================= */
+.nav-link:focus {
+  outline: 2px solid pink;
+  outline-offset: 3px;
+}
+.thumb-img {
+  transition: transform 0.3s ease;
+}
+.thumb-img:hover {
+  transform: scale(1.1);
+}
 :root {
   --bg1: #000000;
   --bg2: #111111;

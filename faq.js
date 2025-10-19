@@ -1,7 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('FAQ script loaded, DOM ready');
   const questions = document.querySelectorAll('.faq-question');
-  console.log('Detected', questions.length, 'questions');
 
   if (questions.length === 0) {
     console.error('No elements with class "faq-question" found. Check HTML structure.');

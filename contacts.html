@@ -81,7 +81,10 @@
         <input type="password" id="password" placeholder="Password (min 6 chars)" required>
         <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
         <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
-        <button type="submit">Send</button>
+          <button type="submit" id="soundBtn" class="btn btn-danger flex-fill">Send</button>
+          <button type="button" id="resetBtn" class="btn btn-secondary flex-fill">Reset Form</button>
+
+
       </form>
     </div>
     <div class="d-flex justify-content-center mt-5 mb-5">
@@ -126,71 +129,91 @@
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("contactForm");
+    const successBox = document.createElement("div");
+    successBox.id = "successBox";
+    successBox.classList.add("text-success", "fw-bold", "mt-3", "text-center");
+    form.insertAdjacentElement("afterend", successBox);
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-
-      // remove old errors
-      form.querySelectorAll(".error").forEach(e => e.remove());
-      form.querySelectorAll(".error-border").forEach(e => e.classList.remove("error-border"));
+      document.querySelectorAll(".error").forEach(e => e.remove());
+      document.querySelectorAll(".error-border").forEach(e => e.classList.remove("error-border"));
+      successBox.textContent = "";
 
       let isValid = true;
-
       const name = document.getElementById("name");
       const email = document.getElementById("email");
       const password = document.getElementById("password");
       const confirmPassword = document.getElementById("confirmPassword");
       const message = document.getElementById("message");
 
-      // Name validation
       if (name.value.trim() === "") {
         showError(name, "Please enter your name.");
         isValid = false;
       }
 
-      // Email validation
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (email.value.trim() === "") {
-        showError(email, "Please enter your email.");
-        isValid = false;
-      } else if (!emailPattern.test(email.value.trim())) {
-        showError(email, "Please enter a valid email address.");
+      if (!emailPattern.test(email.value.trim())) {
+        showError(email, "Please enter a valid email.");
         isValid = false;
       }
 
-      // Password validation
       if (password.value.length < 6) {
         showError(password, "Password must be at least 6 characters.");
         isValid = false;
       }
 
-      // Confirm password
       if (confirmPassword.value !== password.value) {
         showError(confirmPassword, "Passwords do not match.");
         isValid = false;
       }
 
-      // Message validation
       if (message.value.trim() === "") {
         showError(message, "Please enter your message.");
         isValid = false;
       }
 
-      // Success message
-      if (isValid) {
-        alert("✅ Your message has been sent successfully!");
-        form.reset();
+      if (!isValid) return;
+
+
+      const formData = {
+        name: name.value,
+        email: email.value,
+        message: message.value
+      };
+
+      // --- Callback function to handle the response ---
+      function handleResponse(success) {
+        if (success) {
+          successBox.textContent = "Your message has been sent successfully!";
+          successBox.classList.replace("text-danger", "text-success");
+          form.reset();
+        } else {
+          successBox.textContent = " Failed to send message. Please try again.";
+          successBox.classList.replace("text-success", "text-danger");
+        }
       }
+
+      // --- Simulated asynchronous submission using fetch ---
+      fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      })
+        .then(response => response.ok)
+        .then(success => handleResponse(success))
+        .catch(() => handleResponse(false));
     });
 
     function showError(input, message) {
       const error = document.createElement("div");
-      error.classList.add("error");
+      error.classList.add("error", "text-danger");
       error.textContent = message;
       input.classList.add("error-border");
       input.insertAdjacentElement("afterend", error);
     }
   });
+
   function updateDateTime() {
     const now = new Date();
 
@@ -210,6 +233,44 @@
 
   updateDateTime();
   setInterval(updateDateTime, 1000);
+  const soundBtn = document.getElementById("soundBtn");
+  const sound = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
+  soundBtn.addEventListener("click", () => sound.play());
+  // --- Reset Button Event ---
+  const resetBtn = document.getElementById("resetBtn");
+  resetBtn.addEventListener("click", () => {
+    document.querySelectorAll('#contactForm input, #contactForm textarea').forEach(input => input.value = '');
+    alert("🧹 The form has been cleared!");
+  });
+  // --- Keyboard Navigation for Navbar ---
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+  document.addEventListener('keydown', (event) => {
+    const activeElement = document.activeElement;
+    const currentIndex = Array.from(navLinks).indexOf(activeElement);
+
+    if (currentIndex !== -1) {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        const nextIndex = (currentIndex + 1) % navLinks.length;
+        navLinks[nextIndex].focus();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const prevIndex = (currentIndex - 1 + navLinks.length) % navLinks.length;
+        navLinks[prevIndex].focus();
+      }
+    }
+  });
+
+  window.addEventListener('load', () => {
+    const activeLink = document.querySelector('.navbar-nav .nav-link.active');
+    if (activeLink) {
+      activeLink.focus();
+    } else {
+      navLinks[0].focus();
+    }
+  });
+
 </script>
 <script src="script.js"></script>
 <!-- Bootstrap JS -->
