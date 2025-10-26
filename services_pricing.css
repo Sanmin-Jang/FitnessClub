@@ -6,6 +6,19 @@
   --bg1: #000000;
   --bg2: #111111;
 }
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+  width: 0%;
+  z-index: 9999;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.7);
+  transition: width 0.2s ease-out;
+}
+
 body {
   font-family: 'Arial', sans-serif;
   margin: 0;

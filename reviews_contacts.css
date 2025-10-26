@@ -1,4 +1,32 @@
 /* ================= HEADER + NAVBAR ================= */
+/* ===== Spinner for submit button (Task 6) ===== */
+#soundBtn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#soundBtn .btn-text { display: inline-block; }
+#soundBtn .spinner { display: none; align-items: center; gap: 8px; font-size: 0.95rem; color: #fff; }
+
+/* маленький CSS-спиннер (пульсирующая точка) */
+.spinner-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #fff, #f8d7da);
+  box-shadow: 0 0 6px rgba(229,9,20,0.8);
+  display: inline-block;
+  animation: spinPulse 0.9s linear infinite;
+
+}
+@keyframes spinPulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.6); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Disabled visual */
+#soundBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+/* ================= HEADER + NAVBAR ================= */
 .nav-link:focus {
   outline: 2px solid pink;
   outline-offset: 3px;
@@ -35,7 +63,7 @@ body {
 .header .container-fluid {
   max-width: 100% !important;
   padding-left: 15px;
- padding-right: 0;
+  padding-right: 0;
 }
 .header .container-fluid {
   display: flex;
@@ -261,19 +289,19 @@ h1, h2, h3 {
 
 }
 
-  .sidebar { margin-top: 20px; border-radius: 8px; }
-  .review { width: 100%; }
-  .navbar-collapse {
+.sidebar { margin-top: 20px; border-radius: 8px; }
+.review { width: 100%; }
+.navbar-collapse {
 
-    background: #000000;
-  }
-  .navbar-nav {
-    gap: 0.25rem;
-  }
-  .navbar-nav .nav-link {
-    padding: 0.75rem 1rem !important;
-    margin: 0.125rem 0;
-  }
+  background: #000000;
+}
+.navbar-nav {
+  gap: 0.25rem;
+}
+.navbar-nav .nav-link {
+  padding: 0.75rem 1rem !important;
+  margin: 0.125rem 0;
+}
 
 @media (max-width: 575.98px) {
   .navbar-brand img { width: 100px; }
@@ -306,4 +334,36 @@ button {
 }
 button:hover {
   background-color: #c82333;
+}
+
+
+.notification {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #28a745;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  z-index: 2000;
+  text-align: center;
+  opacity: 0.95;
+}
+/* Scroll Progress Bar */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+  width: 0%;
+  z-index: 9999;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.7);
+  transition: width 0.2s ease-out;
 }

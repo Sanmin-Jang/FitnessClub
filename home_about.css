@@ -257,7 +257,7 @@ body {
       "footer";
     grid-template-columns: 1fr;
   }
-    .sidebar {
+  .sidebar {
     margin-top: 20px;
     border-radius: 8px;
   }
@@ -347,9 +347,35 @@ body {
   from { opacity: 5; }
   to { opacity: 5; }
 }
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+  width: 0%;
+  z-index: 9999;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.7);
+  transition: width 0.2s ease-out;
+}
 
 /* Scale up popup smoothly */
 @keyframes scaleIn {
   from { transform: scale(0.8); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+
+
+#copyBtn {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+#copyBtn:hover {
+  background-color: #dc3545;
+  color: white;
+}
+#copyTooltip {
+  font-size: 14px;
+}
+

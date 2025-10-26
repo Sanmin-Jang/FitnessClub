@@ -1,4 +1,48 @@
 /* ================= GLOBAL ================= */
+/* === Lazy-loading visuals === */
+.lazy {
+  filter: blur(8px);
+  transition: filter 360ms ease, opacity 360ms ease;
+  opacity: 0.95;
+  will-change: filter, opacity;
+}
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+  width: 0%;
+  z-index: 9999;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.7);
+  transition: width 0.2s ease-out;
+}
+.stats-section {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 50px 0;
+  border-radius: 10px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+.stat-card {
+  text-align: center;
+}
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #dc3545;
+}
+.stat-card p {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+/* ставится JS-ом после загрузки */
+.lazy.lazy-loaded {
+  filter: blur(0);
+  opacity: 1;
+}
 .nav-link:focus {
   outline: 2px solid pink;
   outline-offset: 3px;
