@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="faq.css">
   <link rel="stylesheet" href="home_about.css">
   <link rel="stylesheet" href="jquery-search.css">
+  <link rel="stylesheet" href="theme.css">
   <!-- jQuery CDN -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
@@ -40,6 +41,10 @@
             <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
             <li class="nav-item"><a class="nav-link" href="contacts.html">Contacts</a></li>
           </ul>
+          <button id="theme-toggle" class="btn btn-outline-light ms-3" aria-label="Toggle theme">
+            <span class="sun">☀️</span>
+            <span class="moon" style="display: none;">🌙</span>
+          </button>
         </div>
       </div>
     </nav>
@@ -134,9 +139,25 @@
     </div>
   </main>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer text-center py-3">
-    <p>Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov</p>
+  <footer class="footer text-center py-4 bg-dark text-light">
+    <div class="container">
+      <p class="mb-2">
+        Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov
+      </p>
+
+      <div class="footer-links mb-2">
+        <a class="text-light text-decoration-none px-2" href="index.html">Home</a> |
+        <a class="text-light text-decoration-none px-2" href="about.html">About Us</a> |
+        <a class="text-light text-decoration-none px-2" href="services.html">Services</a> |
+        <a class="text-light text-decoration-none px-2" href="pricing.html">Memberships</a> |
+        <a class="text-light text-decoration-none px-2" href="schedule.html">Schedule</a> |
+        <a class="text-light text-decoration-none px-2" href="gallery.html">Gallery</a> |
+        <a class="text-light text-decoration-none px-2" href="reviews.html">Reviews</a> |
+        <a class="text-light text-decoration-none px-2" href="contacts.html">Contacts</a>
+      </div>
+
+      <small class="d-block">&copy; 2025 INVICTUS GO Fitness Club. All rights reserved.</small>
+    </div>
   </footer>
 </div>
 
@@ -188,14 +209,54 @@
 
   form.onsubmit = function(e) {
     e.preventDefault();
-    alert("Thank you for subscribing!");
-    popup.style.display = "none";
+
+    // Clear previous errors
+    document.querySelectorAll(".error").forEach(e => e.remove());
+    document.querySelectorAll(".error-border").forEach(e => e.classList.remove("error-border"));
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    let isValid = true;
+
+    // Validate name
+    if (!nameInput.value.trim()) {
+      showError(nameInput, "Please enter your name.");
+      isValid = false;
+    }
+
+    // Validate email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailInput.value.trim()) {
+      showError(emailInput, "Please enter your email.");
+      isValid = false;
+    } else if (!emailPattern.test(emailInput.value.trim())) {
+      showError(emailInput, "Please enter a valid email address.");
+      isValid = false;
+    }
+
+    if (isValid) {
+      alert("Thank you for subscribing!");
+      form.reset();
+      popup.style.display = "none";
+    }
   };
+
+  function showError(input, message) {
+    const error = document.createElement("div");
+    error.classList.add("error", "text-danger");
+    error.style.fontSize = "0.9em";
+    error.style.marginTop = "5px";
+    error.textContent = message;
+    input.classList.add("error-border");
+    input.style.borderColor = "#dc3545";
+    input.insertAdjacentElement("afterend", error);
+  }
 
 </script>
 
 <script src="script.js"></script>
 <script src="faq.js"></script>
 <script src="jquery-search.js"></script>
+<script src="theme.js"></script>
 </body>
 </html>

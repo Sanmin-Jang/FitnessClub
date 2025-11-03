@@ -335,6 +335,30 @@ button {
 button:hover {
   background-color: #c82333;
 }
+.header .container-fluid {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.navbar-nav {
+  gap: 40px;
+}
+
+.navbar-nav .nav-link {
+  padding: 0.5rem 1rem !important;
+}
+
+#theme-toggle {
+  border: 1px solid #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #fff;
+  background: transparent;
+  transition: 0.3s;
+}
+#theme-toggle:hover {
+  background: rgba(255,255,255,0.1);
+}
 
 
 .notification {

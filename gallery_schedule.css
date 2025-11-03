@@ -273,7 +273,7 @@ h1, h2, h3 {
 @media (max-width: 575.98px) {
   .navbar-brand img { width: 100px; }
   .image-gallery {
-    grid-template-columns: 1fr; /* одна колонка на телефоне */
+    grid-template-columns: 1fr;
   }
   .gallery .photo-card {
     width: 100%; /* карточки занимают всю ширину */

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="faq.css">
   <link rel="stylesheet" href="services_pricing.css">
   <link rel="stylesheet" href="jquery-search.css">
+  <link rel="stylesheet" href="theme.css">
   <!-- jQuery CDN -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
@@ -20,14 +21,13 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
       <div class="container-fluid">
         <a class="navbar-brand" href="index.html">
-          <img src="image.webp" alt="INVICTUS GO Fitness Club">
+          <img src="image.webp" alt="INVICTUS GO Fitness Club" width="120">
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
                 aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
           <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
@@ -39,10 +39,15 @@
             <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
             <li class="nav-item"><a class="nav-link" href="contacts.html">Contacts</a></li>
           </ul>
+          <button id="theme-toggle" class="btn btn-outline-light ms-3" aria-label="Toggle theme">
+            <span class="sun">☀️</span>
+            <span class="moon" style="display: none;">🌙</span>
+          </button>
         </div>
       </div>
     </nav>
   </header>
+
 
   <!-- Sidebar -->
   <aside class="sidebar">
@@ -100,8 +105,25 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer text-center text-white bg-black py-3">
-    <p>Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov</p>
+  <footer class="footer text-center py-4 bg-dark text-light">
+    <div class="container">
+      <p class="mb-2">
+        Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov
+      </p>
+
+      <div class="footer-links mb-2">
+        <a class="text-light text-decoration-none px-2" href="index.html">Home</a> |
+        <a class="text-light text-decoration-none px-2" href="about.html">About Us</a> |
+        <a class="text-light text-decoration-none px-2" href="services.html">Services</a> |
+        <a class="text-light text-decoration-none px-2" href="pricing.html">Memberships</a> |
+        <a class="text-light text-decoration-none px-2" href="schedule.html">Schedule</a> |
+        <a class="text-light text-decoration-none px-2" href="gallery.html">Gallery</a> |
+        <a class="text-light text-decoration-none px-2" href="reviews.html">Reviews</a> |
+        <a class="text-light text-decoration-none px-2" href="contacts.html">Contacts</a>
+      </div>
+
+      <small class="d-block">&copy; 2025 INVICTUS GO Fitness Club. All rights reserved.</small>
+    </div>
   </footer>
 </div>
 
@@ -202,5 +224,6 @@
 <script src="script.js"></script>
 <script src="faq.js"></script>
 <script src="jquery-search.js"></script>
+<script src="theme.js"></script>
 </body>
 </html>
