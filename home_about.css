@@ -1,84 +1,9 @@
-
-/* ================= HEADER + NAVBAR ================= */
-
-.nav-link:focus {
-  outline: 2px solid pink;
-  outline-offset: 3px;
-}
+/* ================= HEADER ================= */
 :root {
   --bg1: #000000;
   --bg2: #111111;
 }
-.header {
-  grid-column: 1 / -1;
-  background: #000 !important;
-  width: 100%;
-  border-bottom: 2px solid #e50914;
-  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.2);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
 
-.header .navbar {
-  background-color: #000 !important;
-  padding: 0.5rem 0;
-}
-
-.header .container-fluid {
-  max-width: 100% !important;
-  padding-left: 15px;
-  padding-right: 15px;
-}
-
-/* Navbar Brand/Logo */
-.navbar-brand {
-  padding: 0;
-  margin-right: 2rem;
-}
-.navbar-brand img {
-  width: 120px;
-  height: auto;
-  transition: transform 0.3s ease;
-}
-.navbar-brand img:hover {
-  transform: scale(1.05);
-}
-
-/* Navbar Toggler */
-.navbar-toggler {
-  border: 1px solid #e50914;
-  padding: 0.25rem 0.5rem;
-}
-.navbar-toggler:focus {
-  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.5);
-}
-.navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
-
-/* Navbar Links */
-.navbar-nav {
-  gap: 40px;
-}
-.navbar-nav .nav-link {
-  color: #fff !important;
-  font-weight: 500;
-  padding: 0.5rem 1rem !important;
-  border-radius: 4px;
-  transition: all 0.3s ease;
-  text-align: center;
-}
-.navbar-nav .nav-link:hover {
-  color: #e50914 !important;
-  background-color: rgba(229, 9, 20, 0.1);
-  transform: translateY(-1px);
-}
-.navbar-nav .nav-link.active {
-  color: #e50914 !important;
-  background-color: rgba(229, 9, 20, 0.15);
-  font-weight: 600;
-}
 
 /* ================= GRID LAYOUT ================= */
 .grid-container {
@@ -261,30 +186,12 @@ body {
     margin-top: 20px;
     border-radius: 8px;
   }
-  .navbar-collapse {
-    margin-top: 1rem;
-    padding: 1rem;
-    background: #111;
-    border-radius: 8px;
-    border: 1px solid #333;
-  }
-  .navbar-nav {
-    gap: 0.25rem;
-  }
-  .navbar-nav .nav-link {
-    padding: 0.75rem 1rem !important;
-    margin: 0.125rem 0;
-  }
 }
 @media (max-width: 575.98px) {
-  .navbar-brand img {
-    width: 100px;
-  }
   .header .container-fluid {
     padding-left: 10px;
     padding-right: 10px;
   }
-
 }
 @media (min-width: 1400px) {
   .header .container-fluid {
@@ -292,55 +199,27 @@ body {
     padding-right: 40px;
   }
 }
-.header .container-fluid {
-  padding-left: 15px;
-  padding-right: 15px;
-}
 
-.navbar-nav {
-  gap: 40px;
-}
+button {
 
-.navbar-nav .nav-link {
-  padding: 0.5rem 1rem !important;
-}
-
-#theme-toggle {
-  border: 1px solid #fff;
-  padding: 6px 10px;
+  padding: 15px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  border: none;
   border-radius: 6px;
-  color: #fff;
-  background: transparent;
-  transition: 0.3s;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
-#theme-toggle:hover {
-  background: rgba(255,255,255,0.1);
-}
-
-.popup {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.5);
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #ffffff, #ff0000);
+  color: #000000;
 }
 
-.popup-box {
-  background: white;
-  color: black;
-  padding: 20px;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 500px;
-  text-align: center;
-}
-
-/* Popup Animation */
+/* ================= POPUP ================= */
 .popup {
   display: none;
   position: fixed;
@@ -354,7 +233,6 @@ body {
   z-index: 2000;
   animation: fadeIn 0.4s ease;
 }
-
 .popup-box {
   background: white;
   color: black;
@@ -369,9 +247,17 @@ body {
 
 /* Fade in background */
 @keyframes fadeIn {
-  from { opacity: 5; }
-  to { opacity: 5; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
+
+/* Scale up popup smoothly */
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Scroll Progress Bar */
 #scrollProgress {
   position: fixed;
   top: 0;
@@ -385,13 +271,7 @@ body {
   transition: width 0.2s ease-out;
 }
 
-/* Scale up popup smoothly */
-@keyframes scaleIn {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-
+/* Copy Button */
 #copyBtn {
   border-radius: 8px;
   transition: all 0.3s ease;
@@ -403,4 +283,41 @@ body {
 #copyTooltip {
   font-size: 14px;
 }
+#theme-toggle {
+  border: 1px solid #fff !important;
+  background: transparent !important;
+  color: #fff !important;
+  padding: 3px 6px !important;
+  border-radius: 50% !important;
+  line-height: 1 !important;
+  font-size: 0.9rem !important;
+  width: 34px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
 
+#theme-toggle span {
+  font-size: 1rem !important;        /* smaller emoji inside */
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#theme-toggle:hover {
+  background: rgba(255,255,255,0.1) !important;
+  transform: scale(1.1);
+}
+
+/* === Light Mode === */
+body.light-mode #theme-toggle {
+  border: 1px solid #212529 !important;
+  color: #212529 !important;
+}
+body.light-mode #theme-toggle:hover {
+  background: rgba(0,0,0,0.05) !important;
+}

@@ -9,13 +9,16 @@
   <link rel="stylesheet" href="faq.css">
   <link rel="stylesheet" href="reviews_contacts.css">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="nav.css">
   <!-- jQuery CDN -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
 </head>
 <body>
 <div id="scrollProgress"></div>
 <div class="grid-container">
 
+  <!-- ===== HEADER ===== -->
   <!-- ===== HEADER ===== -->
   <header class="header">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
@@ -39,12 +42,16 @@
             <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
             <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
             <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
-            <li class="nav-item"><a class="nav-link active" href="contacts.html">Contacts</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacts.html">Contacts</a></li>
+            <!-- Profile Link - Added to all pages -->
+            <li class="nav-item"><a class="nav-link" href="profile.html">My Profile</a></li>
           </ul>
           <button id="theme-toggle" class="btn btn-outline-light ms-3" aria-label="Toggle theme">
             <span class="sun">☀️</span>
             <span class="moon" style="display: none;">🌙</span>
           </button>
+          <!-- Logout Button - Only show when user is logged in -->
+          <button id="logoutBtn" class="btn btn-outline-warning ms-2" style="display: none;">Log Out</button>
         </div>
       </div>
     </nav>
@@ -71,10 +78,12 @@
       </p>
       <p><strong>Working Hours:</strong> Mon–Sat: 08:00 – 22:00, Sun: 10:00 – 20:00</p>
     </div>
+
     <div class="text-center mb-4">
       <h5 class="text-light">Date:</h5>
       <p id="currentDateTime" class="text-danger fs-5 fw-bold"></p>
     </div>
+
     <div class="map">
       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2061.603963458466!2d71.41085987297247!3d51.08595573324125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4245851f50315aeb%3A0x1df687d7733e4ccc!2sInvictus%20Go!5e0!3m2!1sen!2skz!4v1758461480542!5m2!1sen!2skz"
               allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -91,41 +100,34 @@
         <button type="submit" id="soundBtn" class="btn btn-danger flex-fill">
           <span class="btn-text">Send</span>
           <span class="spinner" aria-hidden="true" style="display:none;">
-    <span class="spinner-dot" aria-hidden="true"></span>
-    Please wait...
-  </span>
+            <span class="spinner-dot" aria-hidden="true"></span>
+            Please wait...
+          </span>
         </button>
-          <button type="button" id="resetBtn" class="btn btn-secondary flex-fill">Reset Form</button>
-
-
+        <button type="button" id="resetBtn" class="btn btn-secondary flex-fill mt-2">Reset Form</button>
       </form>
+      <div id="successBox" class="mt-3 text-center fw-bold"></div>
     </div>
+
+    <!-- ===== FAQ Section ===== -->
     <div class="d-flex justify-content-center mt-5 mb-5">
       <div class="card bg-white border-danger p-4 faq-container align-items-center">
         <h3 class="text-danger text-center mb-3">Frequently Asked Questions</h3>
         <div class="faq-item">
           <div class="faq-question">What does the Unlimited membership include?<span class="faq-toggle-icon"></span></div>
-          <div class="faq-answer">
-            The Unlimited membership includes access to the gym, yoga classes, group fitness classes, and the pool for one month.
-          </div>
+          <div class="faq-answer">The Unlimited membership includes access to the gym, yoga classes, group fitness classes, and the pool for one month.</div>
         </div>
         <div class="faq-item">
           <div class="faq-question">Can I freeze my membership?<span class="faq-toggle-icon"></span></div>
-          <div class="faq-answer">
-            Yes, you can freeze your membership for up to 3 months with prior notice. Contact us at info@invictusgo.kz for details.
-          </div>
+          <div class="faq-answer">Yes, you can freeze your membership for up to 3 months with prior notice. Contact us at info@invictusgo.kz for details.</div>
         </div>
         <div class="faq-item">
           <div class="faq-question">Are there any discounts for long-term memberships?<span class="faq-toggle-icon"></span></div>
-          <div class="faq-answer">
-            Yes, we offer a 15% discount on annual memberships. Students also receive a 20% discount on any membership type.
-          </div>
+          <div class="faq-answer">Yes, we offer a 15% discount on annual memberships. Students also receive a 20% discount on any membership type.</div>
         </div>
         <div class="faq-item">
           <div class="faq-question">What is included in a trial class?<span class="faq-toggle-icon"></span></div>
-          <div class="faq-answer">
-            A trial class includes a one-day pass to try any service (gym, yoga, pool, or group classes) and a consultation with a trainer.
-          </div>
+          <div class="faq-answer">A trial class includes a one-day pass to try any service (gym, yoga, pool, or group classes) and a consultation with a trainer.</div>
         </div>
       </div>
     </div>
@@ -133,10 +135,7 @@
 
   <footer class="footer text-center py-4 bg-dark text-light">
     <div class="container">
-      <p class="mb-2">
-        Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov
-      </p>
-
+      <p class="mb-2">Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov</p>
       <div class="footer-links mb-2">
         <a class="text-light text-decoration-none px-2" href="index.html">Home</a> |
         <a class="text-light text-decoration-none px-2" href="about.html">About Us</a> |
@@ -147,251 +146,111 @@
         <a class="text-light text-decoration-none px-2" href="reviews.html">Reviews</a> |
         <a class="text-light text-decoration-none px-2" href="contacts.html">Contacts</a>
       </div>
-
       <small class="d-block">&copy; 2025 INVICTUS GO Fitness Club. All rights reserved.</small>
     </div>
   </footer>
 </div>
-<div id="notification" class="notification">Form submitted successfully!</div>
-<!-- ===== FORM VALIDATION SCRIPT ===== -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("contactForm");
-    const successBox = document.createElement("div");
-    successBox.id = "successBox";
-    successBox.classList.add("text-success", "fw-bold", "mt-3", "text-center");
-    form.insertAdjacentElement("afterend", successBox);
 
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
+<div id="notification" class="notification"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="faq.js"></script>
+<script src="theme.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("contactForm");
+    const successBox = document.getElementById("successBox");
+    const soundBtn = document.getElementById("soundBtn");
+    const sound = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
+    const resetBtn = document.getElementById("resetBtn");
+
+    // Update Date & Time
+    function updateDateTime() {
+      const now = new Date();
+      const options = { year:"numeric", month:"long", day:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true };
+      document.getElementById("currentDateTime").textContent = now.toLocaleString("en-US", options);
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // Sound on send
+    soundBtn.addEventListener("click", () => sound.play());
+
+    // Reset button
+    resetBtn.addEventListener("click", () => {
+      form.reset();
       document.querySelectorAll(".error").forEach(e => e.remove());
       document.querySelectorAll(".error-border").forEach(e => e.classList.remove("error-border"));
       successBox.textContent = "";
+      alert("🧹 The form has been cleared!");
+    });
+
+    // Form submit
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      document.querySelectorAll(".error").forEach(el => el.remove());
+      document.querySelectorAll(".error-border").forEach(el => el.classList.remove("error-border"));
+      successBox.textContent = "";
 
       let isValid = true;
-      const name = document.getElementById("name");
-      const email = document.getElementById("email");
-      const password = document.getElementById("password");
-      const confirmPassword = document.getElementById("confirmPassword");
-      const message = document.getElementById("message");
-
-      if (name.value.trim() === "") {
-        showError(name, "Please enter your name.");
-        isValid = false;
-      }
-
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email.value.trim())) {
-        showError(email, "Please enter a valid email.");
-        isValid = false;
-      }
-
-      if (password.value.length < 6) {
-        showError(password, "Password must be at least 6 characters.");
-        isValid = false;
-      }
-
-      if (confirmPassword.value !== password.value) {
-        showError(confirmPassword, "Passwords do not match.");
-        isValid = false;
-      }
-
-      if (message.value.trim() === "") {
-        showError(message, "Please enter your message.");
-        isValid = false;
-      }
-
-      if (!isValid) return;
-
-
-      const formData = {
-        name: name.value,
-        email: email.value,
-        message: message.value
-      };
-
-      // --- Callback function to handle the response ---
-      function handleResponse(success) {
-        if (success) {
-          successBox.textContent = "Your message has been sent successfully!";
-          successBox.classList.replace("text-danger", "text-success");
-          form.reset();
-        } else {
-          successBox.textContent = " Failed to send message. Please try again.";
-          successBox.classList.replace("text-success", "text-danger");
+      form.querySelectorAll("input, textarea").forEach(field => {
+        if (field.value.trim() === "") {
+          isValid = false;
+          const error = document.createElement("div");
+          error.classList.add("error", "text-danger");
+          error.textContent = "This field is required";
+          field.classList.add("error-border");
+          field.insertAdjacentElement("afterend", error);
         }
+      });
+
+      if (!isValid) {
+        successBox.textContent = "❌ Cannot send the form. Please fill in all fields.";
+        successBox.classList.remove("text-success");
+        successBox.classList.add("text-danger");
+        return;
       }
 
-      // --- Simulated asynchronous submission using fetch ---
+      const btnText = soundBtn.querySelector(".btn-text");
+      const spinner = soundBtn.querySelector(".spinner");
+      soundBtn.disabled = true;
+      btnText.style.display = "none";
+      spinner.style.display = "inline-flex";
+
+      const formData = {};
+      form.querySelectorAll("input, textarea").forEach(f => formData[f.id] = f.value);
+
       fetch("https://jsonplaceholder.typicode.com/posts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
       })
-        .then(response => response.ok)
-        .then(success => handleResponse(success))
-        .catch(() => handleResponse(false));
-    });
-
-    function showError(input, message) {
-      const error = document.createElement("div");
-      error.classList.add("error", "text-danger");
-      error.textContent = message;
-      input.classList.add("error-border");
-      input.insertAdjacentElement("afterend", error);
-    }
-  });
-
-  function updateDateTime() {
-    const now = new Date();
-
-    const options = {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    };
-
-    const formatted = now.toLocaleString("en-US", options);
-    document.getElementById("currentDateTime").textContent = formatted;
-  }
-
-  updateDateTime();
-  setInterval(updateDateTime, 1000);
-  const soundBtn = document.getElementById("soundBtn");
-  const sound = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
-  soundBtn.addEventListener("click", () => sound.play());
-  // --- Reset Button Event ---
-  const resetBtn = document.getElementById("resetBtn");
-  resetBtn.addEventListener("click", () => {
-    document.querySelectorAll('#contactForm input, #contactForm textarea').forEach(input => input.value = '');
-    alert("🧹 The form has been cleared!");
-  });
-  // --- Keyboard Navigation for Navbar ---
-  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-
-  document.addEventListener('keydown', (event) => {
-    const activeElement = document.activeElement;
-    const currentIndex = Array.from(navLinks).indexOf(activeElement);
-
-    if (currentIndex !== -1) {
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        const nextIndex = (currentIndex + 1) % navLinks.length;
-        navLinks[nextIndex].focus();
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        const prevIndex = (currentIndex - 1 + navLinks.length) % navLinks.length;
-        navLinks[prevIndex].focus();
-      }
-    }
-  });
-
-  window.addEventListener('load', () => {
-    const activeLink = document.querySelector('.navbar-nav .nav-link.active');
-    if (activeLink) {
-      activeLink.focus();
-    } else {
-      navLinks[0].focus();
-    }
-  });
-  /* ===== Task 6: Loading spinner on submit ===== */
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      document.querySelectorAll('.error').forEach(el => el.remove());
-      document.querySelectorAll('.error-border').forEach(el => el.classList.remove('error-border'));
-      const successBox = document.getElementById('successBox') || (() => {
-        const div = document.createElement('div');
-        div.id = 'successBox';
-        div.className = 'text-success fw-bold mt-3 text-center';
-        contactForm.insertAdjacentElement('afterend', div);
-        return div;
-      })();
-
-      let isValid = true;
-      const name = document.getElementById('name');
-      const email = document.getElementById('email');
-      const password = document.getElementById('password');
-      const confirmPassword = document.getElementById('confirmPassword');
-      const message = document.getElementById('message');
-
-      if (!name.value.trim()) { showError(name, "Please enter your name."); isValid = false; }
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email.value.trim())) { showError(email, "Please enter a valid email."); isValid = false; }
-      if (!password.value || password.value.length < 6) { showError(password, "Password must be at least 6 characters."); isValid = false; }
-      if (confirmPassword.value !== password.value) { showError(confirmPassword, "Passwords do not match."); isValid = false; }
-      if (!message.value.trim()) { showError(message, "Please enter your message."); isValid = false; }
-
-      if (!isValid) return;
-
-      const submitBtn = document.getElementById('soundBtn');
-      const btnText = submitBtn.querySelector('.btn-text');
-      const spinner = submitBtn.querySelector('.spinner');
-
-      if (submitBtn.disabled) return;
-      submitBtn.disabled = true;
-      if (btnText) btnText.style.display = 'none';
-      if (spinner) spinner.style.display = 'inline-flex';
-
-      const formData = { name: name.value, email: email.value, message: message.value };
-
-      fetch('https://jsonplaceholder.typicode.com/posts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      })
         .then(response => {
-          if (!response.ok) throw new Error('Network response was not ok');
+          if (!response.ok) throw new Error("Network error");
           return response.json();
         })
-        .then(data => {
-          successBox.textContent = 'Your message has been sent successfully!';
-          successBox.classList.remove('text-danger');
-          successBox.classList.add('text-success');
-          contactForm.reset();
+        .then(() => {
+          successBox.textContent = "✅ Form sent successfully!";
+          successBox.classList.remove("text-danger");
+          successBox.classList.add("text-success");
+          form.reset();
         })
-        .catch(err => {
-          successBox.textContent = 'Failed to send message. Please try again.';
-          successBox.classList.remove('text-success');
-          successBox.classList.add('text-danger');
-          console.error(err);
+        .catch(() => {
+          successBox.textContent = "❌ Failed to send form. Try again later.";
+          successBox.classList.remove("text-success");
+          successBox.classList.add("text-danger");
         })
         .finally(() => {
-
-          submitBtn.disabled = false;
-          if (spinner) spinner.style.display = 'none';
-          if (btnText) btnText.style.display = '';
+          soundBtn.disabled = false;
+          btnText.style.display = "";
+          spinner.style.display = "none";
         });
     });
-  }
-</script>
 
-<script>
-  $(document).ready(function(){
-    $("#contactForm").on("submit", function(event){
-      event.preventDefault();
-
-      // Notification fade in/out
-      $("#notification")
-        .text("✅ Form submitted successfully!")
-        .fadeIn(400)
-        .delay(2000)
-        .fadeOut(400);
-
-    });
   });
 </script>
-<script src="script.js"></script>
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="faq.js"></script>
-<script src="theme.js"></script>
 </body>
 </html>

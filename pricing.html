@@ -4,25 +4,33 @@
   <meta charset="UTF-8">
   <title>Pricing</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom Styles -->
   <link rel="stylesheet" href="faq.css">
   <link rel="stylesheet" href="services_pricing.css">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="nav.css">
+
   <!-- jQuery CDN -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body>
 <div id="scrollProgress"></div>
+
 <div class="grid-container">
 
   <!-- HEADER -->
+  <!-- ===== HEADER ===== -->
   <header class="header">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
       <div class="container-fluid">
         <a class="navbar-brand" href="index.html">
-          <img src="image.webp" alt="INVICTUS GO Fitness Club">
+          <img src="image.webp" alt="INVICTUS GO Fitness Club" width="120">
         </a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
                 aria-expanded="false" aria-label="Toggle navigation">
@@ -34,16 +42,20 @@
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
             <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-            <li class="nav-item"><a class="nav-link active" href="pricing.html">Memberships</a></li>
+            <li class="nav-item"><a class="nav-link" href="pricing.html">Memberships</a></li>
             <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
             <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
             <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
             <li class="nav-item"><a class="nav-link" href="contacts.html">Contacts</a></li>
+            <!-- Profile Link - Added to all pages -->
+            <li class="nav-item"><a class="nav-link" href="profile.html">My Profile</a></li>
           </ul>
           <button id="theme-toggle" class="btn btn-outline-light ms-3" aria-label="Toggle theme">
             <span class="sun">☀️</span>
             <span class="moon" style="display: none;">🌙</span>
           </button>
+          <!-- Logout Button - Only show when user is logged in -->
+          <button id="logoutBtn" class="btn btn-outline-warning ms-2" style="display: none;">Log Out</button>
         </div>
       </div>
     </nav>
@@ -77,8 +89,7 @@
           <th>Action</th>
         </tr>
         </thead>
-        <tbody id="membershipTableBody">
-        </tbody>
+        <tbody id="membershipTableBody"></tbody>
       </table>
     </div>
 
@@ -126,8 +137,7 @@
             </select>
           </div>
           <button type="submit" class="btn btn-danger mb-3" id="soundBtn">Send Request</button>
-          <button type="button" class="btn btn-secondary " id="resetBtn">Reset Form</button>
-
+          <button type="button" class="btn btn-secondary" id="resetBtn">Reset Form</button>
         </form>
       </div>
     </div>
@@ -170,7 +180,6 @@
       <p class="mb-2">
         Team Champions: Karakat Nurbai, Balnur Amantay, Aidyn Zhubanyshev, Yersultan Kambekov
       </p>
-
       <div class="footer-links mb-2">
         <a class="text-light text-decoration-none px-2" href="index.html">Home</a> |
         <a class="text-light text-decoration-none px-2" href="about.html">About Us</a> |
@@ -181,7 +190,6 @@
         <a class="text-light text-decoration-none px-2" href="reviews.html">Reviews</a> |
         <a class="text-light text-decoration-none px-2" href="contacts.html">Contacts</a>
       </div>
-
       <small class="d-block">&copy; 2025 INVICTUS GO Fitness Club. All rights reserved.</small>
     </div>
   </footer>
@@ -189,7 +197,7 @@
 
 <!-- JavaScript -->
 <script>
-  // Dynamic Membership Table using Arrays & Loops
+  // Dynamic Membership Table
   const memberships = [
     { type: "Gym", duration: "1 month", price: "12 000 KZT" },
     { type: "Group Classes", duration: "1 month", price: "18 000 KZT" },
@@ -202,40 +210,19 @@
 
   function displayMemberships() {
     const tableBody = document.getElementById("membershipTableBody");
-    tableBody.innerHTML = "";
-
-    for (let i = 0; i < memberships.length; i++) {
-      const m = memberships[i];
-      const row = document.createElement("tr");
-      row.innerHTML = `
-      <td>${m.type}</td>
-      <td>${m.duration}</td>
-      <td>${m.price}</td>
-      <td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td>
-    `;
-      tableBody.appendChild(row);
-    }
+    tableBody.innerHTML = memberships.map(m =>
+      `<tr>
+        <td>${m.type}</td>
+        <td>${m.duration}</td>
+        <td>${m.price}</td>
+        <td><a href="contacts.html" class="btn btn-danger btn-sm">Buy Now</a></td>
+      </tr>`).join('');
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    displayMemberships();
-    setupForm();
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
-  });
-
-  // --- Date & Time ---
+  // Date & Time
   function updateDateTime() {
     const now = new Date();
-    const options = {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    };
+    const options = { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true };
     document.getElementById("currentDateTime").textContent = now.toLocaleString("en-US", options);
   }
 
@@ -243,13 +230,14 @@
   function setupForm() {
     const form = document.getElementById("trialForm");
     const soundBtn = document.getElementById("soundBtn");
+    const resetBtn = document.getElementById("resetBtn");
     const sound = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
 
     soundBtn.addEventListener("click", () => sound.play());
-    // --- Reset Button Event ---
-    const resetBtn = document.getElementById("resetBtn");
+
     resetBtn.addEventListener("click", () => {
-      document.querySelectorAll('#trialForm input, #trialForm select').forEach(input => input.value = '');
+      form.reset();
+      form.querySelectorAll(".error").forEach(e => e.remove());
       alert("🧹 Form has been cleared!");
     });
 
@@ -265,46 +253,30 @@
       const phone = document.getElementById("phone");
       const service = document.getElementById("service");
 
-      // Name
-      if (name.value.trim() === "") {
-        showError(name, "Please enter your name.");
-        isValid = false;
+      if (!name.value.trim() || !email.value.trim() || !password.value.trim() || !confirmPassword.value.trim() || !phone.value.trim() || !service.value) {
+        alert("⚠️ You cannot send the form — please fill in all fields.");
+        return;
       }
 
-      // Email
-      const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
-      if (email.value.trim() === "") {
-        showError(email, "Please enter your email.");
-        isValid = false;
-      } else if (!emailPattern.test(email.value.trim())) {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email.value.trim())) {
         showError(email, "Please enter a valid email address.");
         isValid = false;
       }
 
-      // Password
       if (password.value.length < 6) {
         showError(password, "Password must be at least 6 characters long.");
         isValid = false;
       }
 
-      // Confirm Password
       if (confirmPassword.value !== password.value) {
         showError(confirmPassword, "Passwords do not match.");
         isValid = false;
       }
 
-      // Phone
-      if (phone.value.trim() === "") {
-        showError(phone, "Please enter your phone number.");
-        isValid = false;
-      } else if (!/^\\+?\\d[\\d\\s\\-\\(\\)]{8,}$/.test(phone.value.trim())) {
+      const phonePattern = /^\+?\d[\d\s\-()]{8,}$/;
+      if (!phonePattern.test(phone.value.trim())) {
         showError(phone, "Please enter a valid phone number.");
-        isValid = false;
-      }
-
-      // Service
-      if (service.value === "") {
-        showError(service, "Please select a service.");
         isValid = false;
       }
 
@@ -323,38 +295,35 @@
     error.textContent = message;
     input.insertAdjacentElement("afterend", error);
   }
-  // --- Keyboard Navigation for Navbar ---
-  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
 
+  // Navbar keyboard navigation
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
   document.addEventListener('keydown', (event) => {
     const activeElement = document.activeElement;
     const currentIndex = Array.from(navLinks).indexOf(activeElement);
-
     if (currentIndex !== -1) {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
-        const nextIndex = (currentIndex + 1) % navLinks.length;
-        navLinks[nextIndex].focus();
+        navLinks[(currentIndex + 1) % navLinks.length].focus();
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        const prevIndex = (currentIndex - 1 + navLinks.length) % navLinks.length;
-        navLinks[prevIndex].focus();
+        navLinks[(currentIndex - 1 + navLinks.length) % navLinks.length].focus();
       }
     }
   });
 
   window.addEventListener('load', () => {
-    const activeLink = document.querySelector('.navbar-nav .nav-link.active');
-    if (activeLink) {
-      activeLink.focus();
-    } else {
-      navLinks[0].focus();
-    }
+    displayMemberships();
+    setupForm();
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
   });
 </script>
+
 <script src="script.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="faq.js"></script>
 <script src="theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

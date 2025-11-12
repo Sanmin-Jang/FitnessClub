@@ -1,80 +1,125 @@
+/* ===================== LIGHT MODE ===================== */
 body.light-mode {
   background: linear-gradient(180deg, #f8f9fa, #ffffff) !important;
   color: #212529;
+  transition: background 0.3s, color 0.3s;
 }
 
-/* Navbar – light mode */
-body.light-mode .navbar-dark.bg-dark {
-  background-color: #f8f9fa !important;
-  color: #212529;
+/* ===================== Navbar ===================== */
+body.light-mode .navbar-dark.bg-dark,
+body.light-mode header,
+body.light-mode .header {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  transition: background 0.3s, color 0.3s;
 }
 
-/* Navbar links – dark in light mode */
-body.light-mode .navbar-nav .nav-link,
-body.light-mode .navbar-brand {
+body.light-mode .navbar-brand,
+body.light-mode .navbar-nav .nav-link {
   color: #212529 !important;
 }
+
+body.light-mode .navbar-brand:hover,
 body.light-mode .navbar-nav .nav-link:hover,
 body.light-mode .navbar-nav .nav-link.active {
   color: #dc3545 !important;
 }
 
-/* All content blocks – white in light mode */
+/* Theme toggle button */
+body.light-mode #theme-toggle {
+  color: #212529 !important;
+  background-color: #e9ecef;
+  border: 1px solid #ced4da;
+}
+
+/* ===================== Cards & Content Blocks ===================== */
 body.light-mode .card,
-body.light-mode .bg-white,
+body.light-mode .faq-container,
+body.light-mode .service-card,
+body.light-mode .review,
 body.light-mode .about,
 body.light-mode .hero-content,
 body.light-mode .popup-box,
 body.light-mode .contact-form,
 body.light-mode .review-card,
-body.light-mode .faq-container,
-body.light-mode .faq-question,
-body.light-mode .faq-answer,
-body.light-mode .suggestions-dropdown,
-body.light-mode .suggestion-item,
-body.light-mode table,
-body.light-mode form input,
-body.light-mode form select,
 body.light-mode .stats-section {
   background-color: #ffffff !important;
-  color: #212529;
+  color: #212529 !important;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-/* FAQ hover/active in light mode */
-body.light-mode .faq-question:hover { background-color: #f8d7da !important; }
-body.light-mode .faq-question.active { background-color: #dc3545 !important; color: #fff; }
+/* ===================== Buttons ===================== */
+body.light-mode .btn-danger {
+  background-color: #dc3545 !important;
+  border-color: #b02a37 !important;
+  color: #fff !important;
+  transition: background 0.3s, border-color 0.3s;
+}
 
-/* Input borders */
-body.light-mode form input,
-body.light-mode form select,
+body.light-mode .btn-danger:hover {
+  background-color: #b02a37 !important;
+  border-color: #8c1c22 !important;
+  color: #fff !important;
+}
+
+/* ===================== Inputs & Forms ===================== */
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select,
 body.light-mode .contact-form input,
 body.light-mode .contact-form textarea {
   border: 1px solid #ced4da !important;
+  background-color: #ffffff !important;
+  color: #212529 !important;
+  transition: border-color 0.3s, background 0.3s, color 0.3s;
 }
 
-/* Footer */
-body.light-mode .footer {
-  background: #f8f9fa !important;
+body.light-mode input:focus,
+body.light-mode textarea:focus,
+body.light-mode select:focus {
+  border-color: #dc3545 !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.2);
+}
+
+/* ===================== FAQ Section ===================== */
+body.light-mode .faq-question {
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light-mode .faq-question:hover {
+  background-color: #f1c0c3;
   color: #212529;
 }
 
-/* Toggle button icons */
-#theme-toggle .sun { display: none; }
-#theme-toggle .moon { display: inline; }
-body.light-mode #theme-toggle .sun { display: inline; }
-body.light-mode #theme-toggle .moon { display: none; }
-/* Хедер и сайдбар — светлая тема */
-body.light-mode header,
-body.light-mode .header,
-body.light-mode .sidebar,
-body.light-mode aside {
-  background-color: #ffffff !important;
-  color: #212529 !important;
-  border-right: 1px solid #dee2e6; /* Легкая граница для сайдбара */
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+body.light-mode .faq-question.active {
+  background-color: #dc3545;
+  color: #fff;
 }
 
-/* Ссылки и элементы в сайдбаре */
+body.light-mode .faq-answer {
+  color: #212529;
+  padding: 10px 0 0 0;
+  transition: all 0.3s;
+}
+
+/* ===================== Sidebar ===================== */
+body.light-mode .sidebar {
+  background-color: #f8f9fa !important;
+  color: #212529 !important;
+  border-right: 1px solid #dee2e6;
+  padding: 20px;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light-mode .sidebar p,
 body.light-mode .sidebar a,
 body.light-mode .sidebar .nav-link {
   color: #212529 !important;
@@ -86,82 +131,79 @@ body.light-mode .sidebar .nav-link:hover {
   color: #dc3545 !important;
 }
 
-/* Заголовок хедера */
-body.light-mode header h1,
-body.light-mode .header h1,
-body.light-mode .header-title {
+/* ===================== Footer ===================== */
+body.light-mode .footer {
+  background-color: #f1f1f1 !important;
+  color: #212529 !important;
+  border-top: 1px solid #dee2e6;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light-mode .footer a {
   color: #212529 !important;
 }
 
-/* Иконки/кнопки в хедере */
-body.light-mode .header button,
-body.light-mode .header .icon {
-  color: #212529 !important;
-}
-
-/* === Header и Navbar === */
-body.light-mode header,
-body.light-mode .header,
-body.light-mode .navbar,
-body.light-mode .navbar-dark.bg-dark {
-  background-color: #ffffff !important;
-  color: #212529 !important;
-  box-shadow: 0 1px 4px rgb(255, 255, 255);
-}
-
-/* Navbar brand */
-body.light-mode .navbar-brand {
-  color: #212529 !important;
-}
-body.light-mode .navbar-brand:hover {
+body.light-mode .footer a:hover {
   color: #dc3545 !important;
+  text-decoration: underline;
 }
 
-/* Navbar links */
-body.light-mode .navbar-nav .nav-link {
+/* ===================== Text & Headings ===================== */
+body.light-mode .text-light {
   color: #212529 !important;
-  background-color: white;
 }
-body.light-mode .navbar-nav {
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode h5,
+body.light-mode h6 {
   color: #212529 !important;
-  background-color: white;
 }
-body.light-mode #theme-toggle {
+/* ===================== Navbar Toggler ===================== */
+
+/* Default state */
+body.light-mode .navbar-toggler {
+  border-color: #ced4da !important;
+  background-color: #e9ecef !important;
   color: #212529 !important;
-  background-color: white;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
 }
-body.light-mode #navbarNav {
+
+/* Hover state */
+body.light-mode .navbar-toggler:hover {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+  border-color: #b02a37 !important;
+}
+
+/* Toggler icon */
+body.light-mode .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(33,37,41, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* When toggler is active (collapsed menu open) */
+body.light-mode .navbar-collapse.show {
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  padding: 10px 15px;
+}
+
+/* Navbar links in collapsed menu */
+body.light-mode .navbar-collapse .nav-link {
   color: #212529 !important;
-  background-color: white;
 }
-body.light-mode .navbar-nav .nav-link:hover,
-body.light-mode .navbar-nav .nav-link.active {
+
+body.light-mode .navbar-collapse .nav-link:hover,
+body.light-mode .navbar-collapse .nav-link.active {
   color: #dc3545 !important;
+  background-color: transparent !important;
 }
 
-/* === Sidebar === */
-body.light-mode .sidebar {
-  background-color: #ffffff !important;
-  color: #212529 !important;
-  border-right: 1px solid #dee2e6;
-}
-
-/* === Комментарии клиентов === */
-body.light-mode .review {
-  background-color: #ffffff !important;
-  color: #212529 !important;
-  border: 1px solid #dee2e6;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-/* Картинки клиентов — без изменений, но можно добавить рамку */
-body.light-mode .review img {
-  border: 2px solid #f8d7da;
-  border-radius: 8px;
-}
-
-/* === Общий фон и текст === */
-body.light-mode {
-  background: linear-gradient(180deg, #f8f9fa, #ffffff) !important;
-  color: #212529;
+/* ===================== Transitions ===================== */
+body.light-mode *,
+body.light-mode *::before,
+body.light-mode *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }

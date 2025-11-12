@@ -2,54 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Services</title>
+  <title>Services | INVICTUS GO Fitness Club</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Page & Global Styles -->
   <link rel="stylesheet" href="faq.css">
   <link rel="stylesheet" href="services_pricing.css">
   <link rel="stylesheet" href="jquery-search.css">
   <link rel="stylesheet" href="theme.css">
-  <!-- jQuery CDN -->
+  <link rel="stylesheet" href="nav.css"> <!-- ✅ Navigation CSS always last -->
+
+  <!-- jQuery -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
+
 <body>
 <div id="scrollProgress"></div>
+
 <div class="grid-container">
-  <!-- Header -->
+  <!-- ================= HEADER ================= -->
+  <!-- ===== HEADER ===== -->
   <header class="header">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
       <div class="container-fluid">
         <a class="navbar-brand" href="index.html">
           <img src="image.webp" alt="INVICTUS GO Fitness Club" width="120">
         </a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
                 aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
           <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
-            <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
             <li class="nav-item"><a class="nav-link" href="pricing.html">Memberships</a></li>
             <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
             <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
             <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
             <li class="nav-item"><a class="nav-link" href="contacts.html">Contacts</a></li>
+            <!-- Profile Link - Added to all pages -->
+            <li class="nav-item"><a class="nav-link" href="profile.html">My Profile</a></li>
           </ul>
           <button id="theme-toggle" class="btn btn-outline-light ms-3" aria-label="Toggle theme">
             <span class="sun">☀️</span>
             <span class="moon" style="display: none;">🌙</span>
           </button>
+          <!-- Logout Button - Only show when user is logged in -->
+          <button id="logoutBtn" class="btn btn-outline-warning ms-2" style="display: none;">Log Out</button>
         </div>
       </div>
     </nav>
   </header>
 
-
-  <!-- Sidebar -->
+  <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar">
     <h2>Contact Info</h2>
     <p>📍 Astana, Turar Ryskulov Street, 5/4</p>
@@ -57,7 +70,7 @@
     <p>✉ info@invictusgo.kz</p>
   </aside>
 
-  <!-- Main -->
+  <!-- ================= MAIN ================= -->
   <main class="main-content container">
     <div class="text-center mb-5">
       <h1 class="text-danger">Fitness Club</h1>
@@ -66,7 +79,7 @@
       <p id="currentDateTime" class="text-danger fs-5 fw-bold"></p>
     </div>
 
-    <!-- Task 1: Real-time Search and Live Filter -->
+    <!-- === Real-time Search === -->
     <div class="row justify-content-center mb-4">
       <div class="col-lg-6 col-md-8">
         <div class="card bg-white border-danger p-3">
@@ -77,9 +90,10 @@
       </div>
     </div>
 
-    <!-- Cards -->
+    <!-- === Service Cards === -->
     <div class="row g-4" id="servicesContainer"></div>
 
+    <!-- === FAQ Section === -->
     <div class="d-flex justify-content-center mt-5 mb-5">
       <div class="card bg-white border-danger p-4 faq-container align-items-center">
         <h3 class="text-danger text-center mb-3">Frequently Asked Questions</h3>
@@ -104,7 +118,7 @@
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- ================= FOOTER ================= -->
   <footer class="footer text-center py-4 bg-dark text-light">
     <div class="container">
       <p class="mb-2">
@@ -127,12 +141,10 @@
   </footer>
 </div>
 
-<!-- Bootstrap -->
+<!-- ================= SCRIPTS ================= -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-<!-- === MAIN SCRIPT === -->
 <script>
   // === DATE & TIME ===
   function updateDateTime() {
@@ -146,7 +158,7 @@
   setInterval(updateDateTime, 1000);
   updateDateTime();
 
-  // OBJECTS & METHODS
+  // === SERVICES ===
   const gymServices = {
     list: [
       { title: "Gym", desc: "Modern equipment, professional trainers.", img: "gym.jpeg" },
@@ -165,62 +177,37 @@
         card.setAttribute('data-title', s.title.toLowerCase());
         card.setAttribute('data-desc', s.desc.toLowerCase());
         card.innerHTML = `
-        <div class="card bg-white text-dark border-danger h-100">
-          <img src="${s.img}" class="card-img-top service-image circle-image" alt="${s.title}">
-          <div class="card-body">
-            <h3 class="card-title text-danger">${s.title}</h3>
-            <p>${s.desc}</p>
-            <a href="schedule.html" class="btn btn-danger">Learn More</a>
-          </div>
-        </div>`;
+          <div class="card bg-white text-dark border-danger h-100">
+            <img src="${s.img}" class="card-img-top service-image circle-image" alt="${s.title}">
+            <div class="card-body">
+              <h3 class="card-title text-danger">${s.title}</h3>
+              <p>${s.desc}</p>
+              <a href="schedule.html" class="btn btn-danger">Learn More</a>
+            </div>
+          </div>`;
         container.appendChild(card);
       });
     }
   };
 
-  // === FAQ TOGGLE ===
   document.addEventListener("DOMContentLoaded", () => {
     gymServices.show();
 
-    const questions = document.querySelectorAll(".faq-question");
-    questions.forEach(q => {
-      q.addEventListener("click", () => {
-        q.classList.toggle("active");
-        const answer = q.nextElementSibling;
-        if (answer) answer.classList.toggle("active");
-      });
+
+
+    // === Keyboard Navigation for Navbar ===
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    document.addEventListener('keydown', e => {
+      const active = document.activeElement;
+      const i = Array.from(navLinks).indexOf(active);
+      if (i !== -1) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); navLinks[(i + 1) % navLinks.length].focus(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); navLinks[(i - 1 + navLinks.length) % navLinks.length].focus(); }
+      }
     });
   });
-
-  // --- Keyboard Navigation for Navbar ---
-  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-
-  document.addEventListener('keydown', (event) => {
-    const activeElement = document.activeElement;
-    const currentIndex = Array.from(navLinks).indexOf(activeElement);
-
-    if (currentIndex !== -1) {
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        const nextIndex = (currentIndex + 1) % navLinks.length;
-        navLinks[nextIndex].focus();
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        const prevIndex = (currentIndex - 1 + navLinks.length) % navLinks.length;
-        navLinks[prevIndex].focus();
-      }
-    }
-  });
-
-  window.addEventListener('load', () => {
-    const activeLink = document.querySelector('.navbar-nav .nav-link.active');
-    if (activeLink) {
-      activeLink.focus();
-    } else {
-      navLinks[0].focus();
-    }
-  });
 </script>
+
 <script src="script.js"></script>
 <script src="faq.js"></script>
 <script src="jquery-search.js"></script>

@@ -7,6 +7,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="faq.css">
   <link rel="stylesheet" href="home_about.css">
+  <link rel="stylesheet" href="nav.css">
   <link rel="stylesheet" href="jquery-search.css">
   <link rel="stylesheet" href="theme.css">
   <!-- jQuery CDN -->
@@ -16,6 +17,7 @@
 <div id="scrollProgress"></div>
 <div class="grid-container">
 
+  <!-- ===== HEADER ===== -->
   <!-- ===== HEADER ===== -->
   <header class="header">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
@@ -32,7 +34,7 @@
 
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
           <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
             <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
             <li class="nav-item"><a class="nav-link" href="pricing.html">Memberships</a></li>
@@ -40,11 +42,15 @@
             <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
             <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
             <li class="nav-item"><a class="nav-link" href="contacts.html">Contacts</a></li>
+            <!-- Profile Link - Added to all pages -->
+            <li class="nav-item"><a class="nav-link" href="profile.html">My Profile</a></li>
           </ul>
           <button id="theme-toggle" class="btn btn-outline-light ms-3" aria-label="Toggle theme">
             <span class="sun">☀️</span>
             <span class="moon" style="display: none;">🌙</span>
           </button>
+          <!-- Logout Button - Only show when user is logged in -->
+          <button id="logoutBtn" class="btn btn-outline-warning ms-2" style="display: none;">Log Out</button>
         </div>
       </div>
     </nav>
@@ -251,6 +257,27 @@
     input.style.borderColor = "#dc3545";
     input.insertAdjacentElement("afterend", error);
   }
+
+  // Logout functionality
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    // Clear current user session
+    localStorage.removeItem('currentUser');
+
+    // Show confirmation message
+    alert('You have been logged out successfully!');
+
+    // Redirect to login page
+    window.location.href = 'login.html';
+  });
+
+  // Check if user is logged in
+  window.addEventListener('load', function() {
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+      // If no user is logged in, redirect to login page
+      window.location.href = 'login.html';
+    }
+  });
 
 </script>
 

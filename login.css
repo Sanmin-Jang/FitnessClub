@@ -1,0 +1,317 @@
+:root {
+  --primary-red: #dc3545;
+  --dark-red: #c82333;
+  --dark-bg: #000000;
+  --light-bg: #f8f9fa;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, var(--dark-bg) 0%, #111111 100%);
+  color: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.5s ease;
+}
+
+body.light-mode {
+  background: linear-gradient(135deg, var(--light-bg) 0%, #ffffff 100%);
+  color: #212529;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+body.light-mode .login-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+}
+
+.login-header {
+  background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.login-body {
+  padding: 2rem;
+}
+
+.form-floating {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 10px;
+  padding: 1rem 0.75rem;
+  transition: all 0.3s ease;
+}
+
+body.light-mode .form-control {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #212529;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+  color: white;
+}
+
+body.light-mode .form-control:focus {
+  background: rgba(0, 0, 0, 0.02);
+  color: #212529;
+}
+
+.form-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body.light-mode .form-label {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  z-index: 5;
+}
+
+body.light-mode .password-toggle {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.btn-login {
+  background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+  border: none;
+  border-radius: 10px;
+  padding: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+body.light-mode .theme-toggle {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:hover {
+  transform: rotate(180deg);
+}
+
+.error-message {
+  color: #ff6b6b;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  display: none;
+}
+
+.loading-spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.demo-accounts {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+
+body.light-mode .demo-accounts {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.demo-account {
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 5px;
+  margin-bottom: 0.5rem;
+  transition: background 0.3s ease;
+}
+
+.demo-account:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode .demo-account:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.demo-account:last-child {
+  margin-bottom: 0;
+}
+.profile-header {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+  padding: 3rem 0;
+  margin-bottom: 2rem;
+}
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid white;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: #dc3545;
+  margin: 0 auto 1rem;
+}
+.stats-card {
+
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+body.light-mode .stats-card {
+  border: 1px solid rgba(0,0,0,0.1);
+}
+.stats-card:hover {
+  transform: translateY(-5px);
+}
+.stats-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #dc3545;
+  margin-bottom: 0.5rem;
+}
+.edit-profile-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+.membership-badge {
+  background: #dc3545;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+.recent-activity-item {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.3s ease;
+}
+body.light-mode .recent-activity-item {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+.recent-activity-item:hover {
+  background: rgba(255,255,255,0.05);
+}
+body.light-mode .recent-activity-item:hover {
+  background: rgba(0,0,0,0.05);
+}

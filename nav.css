@@ -1,0 +1,127 @@
+/* ======== NAVIGATION STYLES ======== */
+
+/* Overall Navbar */
+.navbar {
+  background-color: #111 !important;
+  border-bottom: 2px solid #dc3545;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  padding: 0.6rem 1rem;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Navbar Brand */
+.navbar-brand img {
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+.navbar-brand img:hover {
+  transform: scale(1.05);
+}
+
+/* Nav Links */
+.navbar-nav .nav-link {
+  color: #f8f9fa !important;
+  font-weight: 500;
+  font-size: 1rem;
+  margin: 0 0.4rem;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.navbar-nav .nav-link:hover {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+}
+.navbar-nav .nav-link.active {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 1.2rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+#theme-toggle:hover {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+/* Navbar Collapse */
+.navbar-collapse {
+  text-align: center;
+}
+
+/* ======== LIGHT MODE ======== */
+body.light-mode .navbar {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid #dc3545;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+body.light-mode .navbar-nav .nav-link {
+  color: #212529 !important;
+}
+body.light-mode .navbar-nav .nav-link:hover,
+body.light-mode .navbar-nav .nav-link.active {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+}
+body.light-mode #theme-toggle {
+  background-color: #f8f9fa;
+  color: #212529 !important;
+  border: 1px solid #dee2e6;
+}
+body.light-mode #theme-toggle:hover {
+  background-color: #dc3545;
+  color: #fff !important;
+}
+
+/* ======== MOBILE ======== */
+@media (max-width: 992px) {
+  .navbar-nav {
+    background-color: inherit !important;
+    border-radius: 0 0 8px 8px;
+    margin-top: 0.5rem;
+  }
+  .navbar-nav .nav-link {
+    display: block;
+    padding: 0.7rem 1rem;
+    text-align: center;
+  }
+  #theme-toggle {
+    margin: 0.6rem auto;
+    display: block;
+  }
+}
+.nav-link:focus {
+  outline: 2px solid pink;
+  outline-offset: 3px;
+}
+/* ======== SEARCH SECTION FIX ======== */
+#serviceSearch {
+  text-align: center;
+}
+
+.card.bg-white.border-danger.p-3 {
+  max-width: 500px;
+  margin: 0 auto !important;
+  box-shadow: 0 2px 10px rgba(220, 53, 69, 0.25);
+  border-radius: 10px;
+}
+
+
+.card.bg-white.border-danger.p-3 h4 {
+  text-align: center;
+}
+
+/* ======== SMOOTH TRANSITIONS ======== */
+.navbar,
+.nav-link,
+#theme-toggle {
+  transition: all 0.3s ease-in-out;
+}
+body.light-mode .review p{
+  color: red;
+}

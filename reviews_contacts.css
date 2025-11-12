@@ -1,19 +1,38 @@
-/* ================= HEADER + NAVBAR ================= */
 /* ===== Spinner for submit button (Task 6) ===== */
-#soundBtn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-#soundBtn .btn-text { display: inline-block; }
-#soundBtn .spinner { display: none; align-items: center; gap: 8px; font-size: 0.95rem; color: #fff; }
+:root {
+  --bg1: #000000;
+  --bg2: #111111;
+}
 
-/* маленький CSS-спиннер (пульсирующая точка) */
+
+
+#soundBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#soundBtn .btn-text {
+  display: inline-block;
+}
+#soundBtn .spinner {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+
 .spinner-dot {
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: linear-gradient(90deg, #fff, #f8d7da);
-  box-shadow: 0 0 6px rgba(229,9,20,0.8);
+  box-shadow: 0 0 6px rgba(229, 9, 20, 0.8);
   display: inline-block;
   animation: spinPulse 0.9s linear infinite;
-
 }
 @keyframes spinPulse {
   0% { transform: scale(1); opacity: 1; }
@@ -26,12 +45,8 @@
   opacity: 0.7;
   cursor: not-allowed;
 }
-/* ================= HEADER + NAVBAR ================= */
-.nav-link:focus {
-  outline: 2px solid pink;
-  outline-offset: 3px;
-}
 
+/* ================= GENERAL BODY ================= */
 :root {
   --bg1: #000000;
   --bg2: #111111;
@@ -46,75 +61,7 @@ body {
   min-height: 100vh;
   transition: background 0.6s ease;
 }
-.header {
-  grid-column: 1 / -1;
-  background: #000 !important;
-  width: 100%;
-  border-bottom: 2px solid #e50914;
-  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.2);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-.header .navbar {
-  background-color: #000 !important;
-  padding: 0.5rem 0;
-}
-.header .container-fluid {
-  max-width: 100% !important;
-  padding-left: 15px;
-  padding-right: 0;
-}
-.header .container-fluid {
-  display: flex;
-  justify-content: space-between; /* логотип слева, ссылки справа */
-  align-items: center;
-}
 
-.navbar-brand {
-  padding: 0;
-  margin: 0;
-}
-.navbar-brand img {
-  width: 120px;
-  height: auto;
-  transition: transform 0.3s ease;
-}
-.navbar-brand img:hover {
-  transform: scale(1.05);
-}
-.navbar-toggler {
-  border: 1px solid #e50914;
-  padding: 0.25rem 0.5rem;
-}
-.navbar-toggler:focus {
-  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.5);
-}
-.navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
-.navbar-nav {
-  gap: 20px;
-  display: flex !important;
-}
-.navbar-nav .nav-link {
-  color: #fff !important;
-  font-weight: 500;
-  padding: 0.5rem 0.75rem !important;
-  border-radius: 4px;
-  transition: all 0.3s ease;
-  text-align: center;
-}
-.navbar-nav .nav-link:hover {
-  color: #e50914 !important;
-  background-color: rgba(229, 9, 20, 0.1);
-  transform: translateY(-1px);
-}
-.navbar-nav .nav-link.active {
-  color: #e50914 !important;
-  background-color: rgba(229, 9, 20, 0.15);
-  font-weight: 600;
-}
 
 /* ================= GRID LAYOUT ================= */
 .grid-container {
@@ -138,6 +85,8 @@ body {
   padding: 20px;
   color: #eee;
   box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+  margin-top: 20px;
+  border-radius: 8px;
 }
 .sidebar h2 {
   font-size: 1.2rem;
@@ -174,7 +123,6 @@ body {
 }
 
 /* ================= GENERAL ================= */
-
 h1, h2, h3 {
   font-weight: bold;
   text-transform: uppercase;
@@ -231,7 +179,9 @@ h1, h2, h3 {
   margin-bottom: 25px;
   font-size: 18px;
 }
-.contact-info p strong { color: red; }
+.contact-info p strong {
+  color: red;
+}
 .map iframe {
   width: 90%;
   max-width: 700px;
@@ -276,91 +226,7 @@ h1, h2, h3 {
   transform: translateY(-2px);
 }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 991.98px) {
-  .grid-container {
-    grid-template-areas:
-      "header"
-      "main"
-      "sidebar"
-      "footer";
-    grid-template-columns: 1fr;
-  }
-
-}
-
-.sidebar { margin-top: 20px; border-radius: 8px; }
-.review { width: 100%; }
-.navbar-collapse {
-
-  background: #000000;
-}
-.navbar-nav {
-  gap: 0.25rem;
-}
-.navbar-nav .nav-link {
-  padding: 0.75rem 1rem !important;
-  margin: 0.125rem 0;
-}
-
-@media (max-width: 575.98px) {
-  .navbar-brand img { width: 100px; }
-  .header .container-fluid {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-}
-@media (min-width: 1400px) {
-  .header .container-fluid {
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-}
-.error {
-  color: red;
-  font-size: 0.9em;
-  margin-top: 5px;
-}
-input.error-border, textarea.error-border {
-  border: 1px solid red !important;
-}
-button {
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 5px;
-  width: 100%;
-}
-button:hover {
-  background-color: #c82333;
-}
-.header .container-fluid {
-  padding-left: 15px;
-  padding-right: 15px;
-}
-
-.navbar-nav {
-  gap: 40px;
-}
-
-.navbar-nav .nav-link {
-  padding: 0.5rem 1rem !important;
-}
-
-#theme-toggle {
-  border: 1px solid #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
-  color: #fff;
-  background: transparent;
-  transition: 0.3s;
-}
-#theme-toggle:hover {
-  background: rgba(255,255,255,0.1);
-}
-
-
+/* ================= NOTIFICATION ================= */
 .notification {
   display: none;
   position: fixed;
@@ -378,7 +244,8 @@ button:hover {
   text-align: center;
   opacity: 0.95;
 }
-/* Scroll Progress Bar */
+
+/* ================= SCROLL PROGRESS ================= */
 #scrollProgress {
   position: fixed;
   top: 0;
@@ -390,4 +257,108 @@ button:hover {
   border-radius: 5px;
   box-shadow: 0 0 10px rgba(255,255,255,0.7);
   transition: width 0.2s ease-out;
+}
+
+/* ================= FORM ERRORS ================= */
+.error {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+input.error-border,
+textarea.error-border {
+  border: 1px solid red !important;
+}
+
+/* ================= BUTTONS ================= */
+button {
+
+  padding: 15px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #ffffff, #ff0000);
+  color: #000000;
+}
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991.98px) {
+  .grid-container {
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+
+  .navbar-collapse {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #111;
+    border-radius: 8px;
+    border: 1px solid #333;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.75rem 1rem !important;
+    margin: 0.125rem 0;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.2rem; }
+}
+@media (min-width: 769px) and (max-width: 1200px) {
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.8rem; }
+  h3 { font-size: 1.3rem; }
+}
+#theme-toggle {
+  border: 1px solid #fff !important;
+  background: transparent !important;
+  color: #fff !important;
+  padding: 3px 6px !important;
+  border-radius: 50% !important;
+  line-height: 1 !important;
+  font-size: 0.9rem !important;
+  width: 34px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#theme-toggle span {
+  font-size: 1rem !important;        /* smaller emoji inside */
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#theme-toggle:hover {
+  background: rgba(255,255,255,0.1) !important;
+  transform: scale(1.1);
+}
+
+/* === Light Mode === */
+body.light-mode #theme-toggle {
+  border: 1px solid #212529 !important;
+  color: #212529 !important;
+}
+body.light-mode #theme-toggle:hover {
+  background: rgba(0,0,0,0.05) !important;
 }
